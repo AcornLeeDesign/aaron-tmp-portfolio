@@ -267,35 +267,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 7. Shoutout: a route map reference.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h3 class="iteration-heading"><span class="iteration-label">it. 1</span>Click point A → point B</h3>
-          <ul class="tradeoffs">
-            <li data-kind="pro">Visual clarity: moved from lane selection to market selection</li>
-            <li data-kind="pro">Easier selection</li>
-            <li data-kind="con">Ambiguous what data is used for comparing and measuring market activity</li>
-          </ul>
-        </div>
-        <figure>
-          <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/select-markets.png" alt="Map of market points where a manager selects one market, then another" loading="lazy" />
-          </div>
-          <figcaption>Fig. 8. Iteration 1: selecting markets instead of lanes.</figcaption>
-        </figure>
-        <div class="copy text-group">
-          <h3 class="iteration-heading"><span class="iteration-label">it. 2</span>Stops in context</h3>
-          <p>Show the stops data, but how do managers have enough context for the number to make sense?</p>
-        </div>
-        <figure>
-          <div class="stage stage--cover stops-stage">
-            <CaseStudyImage class="stops-stage__tooltip" src="/images/case-studies/fleetline/stops-tooltip.png" alt="Map tooltip for St. Louis, MO summarizing pickup and delivery stops" loading="lazy" />
-            <div class="paired">
-              <CaseStudyImage src="/images/case-studies/fleetline/stops-panel-a.png" alt="Detail panel explaining stop counts for St. Louis, MO" loading="lazy" />
-              <CaseStudyImage src="/images/case-studies/fleetline/stops-panel-b.png" alt="Alternate detail panel explaining stop counts for St. Louis, MO" loading="lazy" />
-            </div>
-          </div>
-          <figcaption>Fig. 9. Iteration 2: stop counts with context in a tooltip and detail panel.</figcaption>
-        </figure>
-        <div class="copy text-group">
-          <h3 class="iteration-heading"><span class="iteration-label">it. 3</span>Loads vs. stops</h3>
+          <h3 class="iteration-heading"><span class="iteration-label">it. 1</span>Loads vs. stops</h3>
           <p>Are stops the right metric for decision making? Do we change a lane rule? Prices? A customer? Revenue is the core driver, yet stops don’t correspond to revenue. Loads do.</p>
         </div>
         <figure>
@@ -318,7 +290,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-          <figcaption>Fig. 10. Revenue and miles map cleanly onto a load, but not onto its stops.</figcaption>
+          <figcaption>Fig. 8. Revenue and miles map cleanly onto a load, but not onto its stops.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Load volume on the map, context in the panel</h2>
@@ -331,13 +303,13 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/load-volume-map.png" alt="Map markers sized by load volume with a market detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 11. Load volume as the map’s comparison metric.</figcaption>
+          <figcaption>Fig. 9. Load volume as the map’s comparison metric.</figcaption>
         </figure>
         <figure class="figure--medium">
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/load-volume-detail.png" alt="Close-up of a selected market with load volume in the detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 12. Opening a market for contextual data.</figcaption>
+          <figcaption>Fig. 10. Opening a market for contextual data.</figcaption>
         </figure>
       </section>
 
@@ -357,7 +329,7 @@ onBeforeUnmount(() => {
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/market-selected.png" alt="Selected market with connected lanes and a list of loads" loading="lazy" /></div>
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/lane-selected.png" alt="Selected lane between two markets with a list of loads" loading="lazy" /></div>
           </div>
-          <figcaption>Fig. 13. Selected market and lane views without direction, deadhead, or RPM.</figcaption>
+          <figcaption>Fig. 11. Selected market and lane views without direction, deadhead, or RPM.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Why all these metrics?</h2>
@@ -368,7 +340,7 @@ onBeforeUnmount(() => {
             <li><p class="metric-actions__data"><span>Lane</span>400 loads out<br />150 loads back</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Find return freight, or price the repositioning in.</p></li>
             <li><p class="metric-actions__data"><span>Market</span>Outbound RPM $1.80<br />Inbound RPM $2.40</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Renegotiate rate or freight mix with the customer.</p></li>
           </ul>
-          <figcaption>Fig. 14. Directional loads and RPM lead to different actions.</figcaption>
+          <figcaption>Fig. 12. Directional loads and RPM lead to different actions.</figcaption>
         </figure>
         <div class="copy text-group">
           <h3 class="iteration-heading"><span class="iteration-label">it. 1</span>Directional detail panel</h3>
@@ -383,13 +355,13 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-directional.png" alt="Lane detail panel for Toledo, OH and Chicago, IL with inbound and outbound loads, revenue, and RPM" loading="lazy" />
           </div>
-          <figcaption>Fig. 15. Iteration 1: inbound and outbound data in the detail panel.</figcaption>
+          <figcaption>Fig. 13. Iteration 1: inbound and outbound data in the detail panel.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-iterations.png" alt="Side-by-side explorations of detail panel layouts" loading="lazy" />
           </div>
-          <figcaption>Fig. 16. Detail panel explorations.</figcaption>
+          <figcaption>Fig. 14. Detail panel explorations.</figcaption>
         </figure>
         <div class="copy text-group"><h2>One panel for a market, another for a lane</h2></div>
         <figure>
@@ -409,13 +381,13 @@ onBeforeUnmount(() => {
               </div>
             </div>
           </div>
-          <figcaption>Fig. 17. Market and lane detail panels.</figcaption>
+          <figcaption>Fig. 15. Market and lane detail panels.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-final.png" alt="Final network map with a market selected and its detail panel open" loading="lazy" />
           </div>
-          <figcaption>Fig. 18. Iteration 6: the final detail panel.</figcaption>
+          <figcaption>Fig. 16. Iteration 6: the final detail panel.</figcaption>
         </figure>
       </section>
 
@@ -433,7 +405,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/rpm-before.png" alt="Map with lanes drawn at varying thickness from a selected market" loading="lazy" />
           </div>
-          <figcaption>Fig. 19. Lane thickness as the only RPM signal.</figcaption>
+          <figcaption>Fig. 17. Lane thickness as the only RPM signal.</figcaption>
         </figure>
         <div class="copy text-group">
           <h3 class="iteration-heading"><span class="iteration-label">it. 1</span>Two curved lines for inbound and outbound</h3>
@@ -447,7 +419,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/rpm-iteration-1.png" alt="Map with paired curved inbound and outbound lines between markets" loading="lazy" />
           </div>
-          <figcaption>Fig. 20. Iteration 1: curved inbound and outbound lines.</figcaption>
+          <figcaption>Fig. 18. Iteration 1: curved inbound and outbound lines.</figcaption>
         </figure>
         <div class="copy text-group">
           <h3 class="iteration-heading"><span class="iteration-label">it. 2</span>Simplified lines, greater visibility by default</h3>
@@ -460,7 +432,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/rpm-iteration-2.png" alt="Map with simplified lines and two RPM values at each market" loading="lazy" />
           </div>
-          <figcaption>Fig. 21. Iteration 2: simplified lines.</figcaption>
+          <figcaption>Fig. 19. Iteration 2: simplified lines.</figcaption>
         </figure>
         <div class="copy text-group">
           <h3 class="iteration-heading"><span class="iteration-label">it. 3</span>Color by view, scale by load count</h3>
@@ -472,7 +444,7 @@ onBeforeUnmount(() => {
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-unique-loads.png" alt="Unique loads view with markers sized by load count" loading="lazy" /><p>Unique loads</p></div>
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-rpm.png" alt="RPM view with markers labeled by rate per mile" loading="lazy" /><p>RPM</p></div>
           </div>
-          <figcaption>Fig. 22. Deadhead, unique loads, and RPM views share one visual scale.</figcaption>
+          <figcaption>Fig. 20. Deadhead, unique loads, and RPM views share one visual scale.</figcaption>
         </figure>
         <div class="copy text-group">
           <p>Show RPM on the busiest lanes, with a single combined value by default.</p>
@@ -487,7 +459,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/rpm-iteration-3.png" alt="Map showing combined RPM values at markets and RPM on the busiest lanes" loading="lazy" />
           </div>
-          <figcaption>Fig. 23. Iteration 3: RPM on the busiest lanes.</figcaption>
+          <figcaption>Fig. 21. Iteration 3: RPM on the busiest lanes.</figcaption>
         </figure>
         <div class="copy text-group">
           <h3 class="iteration-heading"><span class="iteration-label">it. 4</span>Final map pattern</h3>
@@ -496,7 +468,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/rpm-final.png" alt="Final RPM view of the network map with colored markers and a market detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 24. Iteration 4: the final RPM view.</figcaption>
+          <figcaption>Fig. 22. Iteration 4: the final RPM view.</figcaption>
         </figure>
       </section>
 
@@ -509,13 +481,13 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/network-insights-old.png" alt="Original network insights page with a map of market points and tables" loading="lazy" />
           </div>
-          <figcaption>Fig. 25. Network insights, before.</figcaption>
+          <figcaption>Fig. 23. Network insights, before.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/network-insights-new.png" alt="Redesigned network insights page with load-volume markers and a summary panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 26. Network insights, after.</figcaption>
+          <figcaption>Fig. 24. Network insights, after.</figcaption>
         </figure>
       </section>
 
@@ -527,13 +499,13 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/old-map.png" alt="Original network map with hundreds of overlapping lane lines" loading="lazy" />
           </div>
-          <figcaption>Fig. 27. Before.</figcaption>
+          <figcaption>Fig. 25. Before.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" alt="Redesigned network map with load-volume markers and a market detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 28. After.</figcaption>
+          <figcaption>Fig. 26. After.</figcaption>
         </figure>
       </section>
 
@@ -570,7 +542,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/design-in-product.png" alt="Code editor with an agent conversation beside a running prototype of the network map" loading="lazy" />
           </div>
-          <figcaption>Fig. 29. Prototyping in the product with real fleet data.</figcaption>
+          <figcaption>Fig. 27. Prototyping in the product with real fleet data.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>How I work: design in canvas</h2>
@@ -584,7 +556,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/design-in-canvas.png" alt="Figma canvas with rows of detail panel iterations" loading="lazy" />
           </div>
-          <figcaption>Fig. 30. UI iterations in Figma.</figcaption>
+          <figcaption>Fig. 28. UI iterations in Figma.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Design system contributions</h2>
@@ -594,7 +566,7 @@ onBeforeUnmount(() => {
           <div class="stage">
             <CaseStudyImage src="/images/case-studies/fleetline/design-system-list-rows.png" alt="Lane list row components for Chicago to Milwaukee and Milwaukee to Arizona" loading="lazy" />
           </div>
-          <figcaption>Fig. 31. List row components.</figcaption>
+          <figcaption>Fig. 29. List row components.</figcaption>
         </figure>
         <div class="copy text-group"><h2>Tags extended</h2></div>
         <figure>
@@ -602,21 +574,21 @@ onBeforeUnmount(() => {
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/tags-a.png" alt="Deadhead view with mileage tags on each market" loading="lazy" /></div>
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/tags-b.png" alt="Unique loads view with load-count tags and a market tooltip" loading="lazy" /></div>
           </div>
-          <figcaption>Fig. 32. Value tags on deadhead and unique loads views.</figcaption>
+          <figcaption>Fig. 30. Value tags on deadhead and unique loads views.</figcaption>
         </figure>
         <div class="copy text-group"><h2>Customer performance</h2></div>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/customer-performance.png" alt="Customer performance page with a revenue chart and a table of loads" loading="lazy" />
           </div>
-          <figcaption>Fig. 33. Customer performance.</figcaption>
+          <figcaption>Fig. 31. Customer performance.</figcaption>
         </figure>
         <div class="copy text-group"><h2>Driver performance</h2></div>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/driver-performance.png" alt="Driver performance table with utilization and revenue per driver" loading="lazy" />
           </div>
-          <figcaption>Fig. 34. Driver performance.</figcaption>
+          <figcaption>Fig. 32. Driver performance.</figcaption>
         </figure>
       </section>
     </div>
@@ -752,9 +724,6 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .tradeoffs li::before { font-family: var(--font-mono-ui); color: var(--color-subdued); }
 .tradeoffs li[data-kind="pro"]::before { content: "+" / "Pro:"; }
 .tradeoffs li[data-kind="con"]::before { content: "−" / "Con:"; }
-
-.stops-stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-xl); }
-.stops-stage__tooltip { max-width: calc(var(--fleetline-diagram-width) * 2 / 3); }
 
 .metric-compare { width: min(var(--fleetline-diagram-width), 100%); margin-inline: auto; gap: var(--space-m); }
 .metric-card { display: flex; flex-direction: column; gap: var(--space-s); height: 100%; padding: var(--space-m); background: var(--fleetline-card-background); border: 1px solid var(--fleetline-card-border); border-radius: var(--case-study-surface-radius); }
