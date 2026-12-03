@@ -308,7 +308,7 @@ onBeforeUnmount(() => {
           </ol>
         </div>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 1</span>Loads vs. stops</h2>
+          <h2>Loads vs. stops</h2>
           <p>Are stops the right metric for decision making? Do we change a lane rule? Prices? A customer? Revenue is the core driver, yet stops don’t correspond to revenue. Loads do.</p>
         </div>
         <figure class="copy">
@@ -384,7 +384,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 10. Directional loads and RPM lead to different actions.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 1</span>Directional detail panel</h2>
+          <h2>Directional detail panel</h2>
           <ul class="tradeoffs">
             <li data-kind="pro">Directional data all surfaced</li>
             <li data-kind="pro">Load inbound and outbound balance promotes further investigation</li>
@@ -449,7 +449,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 15. Lane thickness as the only RPM signal.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 1</span>Two curved lines for inbound and outbound</h2>
+          <h2>Two curved lines for inbound and outbound</h2>
           <ul class="tradeoffs">
             <li data-kind="pro">Heading in the right direction of pulling visibility to the surface</li>
             <li data-kind="con">Unscalable when data dense</li>
@@ -463,7 +463,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 16. Iteration 1: curved inbound and outbound lines.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 2</span>Simplified lines, greater visibility by default</h2>
+          <h2>Simplified lines, greater visibility by default</h2>
           <ul class="tradeoffs">
             <li data-kind="pro">Less busy with suppressed RPMs</li>
             <li data-kind="con">Difficult to scan with two data points at each market</li>
@@ -476,7 +476,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 17. Iteration 2: simplified lines.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 3</span>Color by view, scale by load count</h2>
+          <h2>Color by view, scale by load count</h2>
           <p>Color is controlled by the view and scale by load count, giving a baseline of comparison between views. Markets under 12 loads are gray.</p>
         </div>
         <figure>
@@ -503,7 +503,7 @@ onBeforeUnmount(() => {
           <figcaption>Fig. 19. Iteration 3: RPM on the busiest lanes.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2 class="iteration-heading"><span class="iteration-label">it. 4</span>Final map pattern</h2>
+          <h2>Final map pattern</h2>
         </div>
         <figure>
           <div class="media-frame">
@@ -772,13 +772,11 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 
 .bullet-list, .metric-card ul, .panel-compare__notes ul { display: flex; flex-direction: column; gap: var(--space-xxs); padding-left: var(--space-m); list-style: disc; }
 
-.evidence-group { display: flex; flex-direction: column; gap: var(--space-s); }
+.evidence-group { display: flex; flex-direction: column; gap: var(--space-m); }
 .evidence-card { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; padding: var(--space-s) var(--space-m); border-radius: var(--case-study-surface-radius); background: var(--color-surface); }
 .evidence-card blockquote { margin: 0; }
 .evidence-card figcaption { width: 100%; margin: 0; text-align: right; font-size: var(--font-size-xs); }
 
-.iteration-heading { position: relative; }
-.iteration-label { position: absolute; right: calc(100% + var(--space-m)); top: 0; padding: 0 var(--space-xs); border-radius: var(--radius-xs); background: var(--fleetline-accent); color: var(--fleetline-accent-text); font-family: var(--font-mono-ui); font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); white-space: nowrap; }
 .tradeoffs { display: flex; flex-direction: column; gap: var(--space-xxs); }
 .tradeoffs li { display: grid; grid-template-columns: var(--space-m) 1fr; gap: var(--space-s); }
 .tradeoffs li::before { font-family: var(--font-mono-ui); color: var(--color-subdued); }
@@ -841,8 +839,6 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
   .fleetline-case { padding-top: var(--layout-header-clearance); }
   .numbered-heading { display: flex; align-items: flex-start; gap: var(--space-m); }
   .numbered-heading__number { position: static; flex-shrink: 0; }
-  .iteration-heading { display: flex; align-items: flex-start; gap: var(--space-m); }
-  .iteration-label { position: static; flex-shrink: 0; }
   .outcomes__panel { padding: var(--space-10) var(--space-m); }
   .paired { grid-template-columns: 1fr; }
 }
