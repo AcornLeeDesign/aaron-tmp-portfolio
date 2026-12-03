@@ -20,6 +20,7 @@ const activeSection = ref<SectionId>('overview')
 const pageRef = ref<HTMLElement | null>(null)
 let scrollFrame: number | undefined
 let sectionObserver: IntersectionObserver | undefined
+let previewResizeObserver: ResizeObserver | undefined
 // The short closing sections can both clear the activation line after a jump,
 // so a nav selection stays active until the reader scrolls on their own.
 let pinnedSection: SectionId | undefined
@@ -81,6 +82,14 @@ function scheduleSectionUpdate() {
 }
 
 onMounted(() => {
+  const firstPreview = pageRef.value?.querySelector<HTMLElement>('.first-preview')
+  if (firstPreview) {
+    previewResizeObserver = new ResizeObserver(() => {
+      pageRef.value?.style.setProperty('--fleetline-outcomes-height', `${firstPreview.getBoundingClientRect().height}px`)
+    })
+    previewResizeObserver.observe(firstPreview)
+  }
+
   const initialHash = window.location.hash.slice(1) as SectionId
   if (sections.some(section => section.id === initialHash)) {
     activeSection.value = initialHash
@@ -111,6 +120,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  previewResizeObserver?.disconnect()
   window.removeEventListener('scroll', scheduleSectionUpdate)
   document.removeEventListener('scroll', scheduleSectionUpdate, true)
   window.removeEventListener('resize', scheduleSectionUpdate)
@@ -142,15 +152,17 @@ onBeforeUnmount(() => {
       <section class="story outcomes" aria-labelledby="outcomes-title">
         <h2 id="outcomes-title" class="copy">Key outcomes</h2>
         <div class="outcomes__panel">
-          <div class="outcomes__metric outcomes__metric--primary"><strong>0 → weekly</strong><p class="outcomes__detail">Reported network map usage for 3 customers, from 100% dropoff to consistent weekly use</p></div>
-          <div class="outcomes__metric outcomes__metric--secondary"><strong>15 fleets</strong><p>rolled out</p></div>
+          <div class="outcomes__numbers">
+            <div class="outcomes__metric outcomes__metric--primary"><strong>0 → weekly</strong><p class="outcomes__detail">Reported network map usage for 3 customers, from 100% dropoff to consistent weekly use</p></div>
+            <div class="outcomes__metric outcomes__metric--secondary"><strong>15 fleets</strong><p>rolled out</p></div>
+          </div>
         </div>
       </section>
 
       <section class="story" aria-labelledby="preview-title">
         <h2 id="preview-title" class="copy">The redesigned network map</h2>
         <figure>
-          <div class="media-frame">
+          <div class="media-frame first-preview">
             <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" alt="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" />
           </div>
           <figcaption>Fig. 1. The redesigned network map.</figcaption>
@@ -703,9 +715,11 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 }
 .stage img { box-shadow: var(--fleetline-card-shadow); }
 
-.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
+.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; min-height: var(--fleetline-outcomes-height, auto); display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
+.outcomes__numbers { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-weight: var(--font-weight-regular); line-height: var(--line-height-heading); }
 .outcomes__metric { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); max-width: var(--fleetline-diagram-width); }
-.outcomes__metric strong { font-weight: var(--font-weight-regular); }
+.outcomes__metric strong { font-weight: inherit; line-height: inherit; }
+.outcomes__metric p { margin: 0; font-weight: inherit; line-height: inherit; }
 .outcomes__metric--primary strong { font-size: var(--fleetline-stat-primary-size); }
 .outcomes__metric--primary p { font-size: var(--font-size-m); }
 .outcomes__metric--secondary strong { font-size: var(--fleetline-stat-secondary-size); }
