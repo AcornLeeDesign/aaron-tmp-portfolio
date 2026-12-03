@@ -610,8 +610,8 @@ onBeforeUnmount(() => {
   --fleetline-panel-width: 400px;
   /* Diagram cards stay at a comfortable reading measure inside the stage. */
   --fleetline-diagram-width: 720px;
-  /* Heavy shade over the homepage cover so product screenshots sit on a dark field. */
-  --fleetline-media-shade: rgb(0 0 0 / 68%);
+  /* Shade over the homepage cover so product screenshots sit on a dark field. */
+  --fleetline-media-shade: rgb(0 0 0 / 50%);
   padding: calc(var(--layout-header-clearance) + var(--space-m)) var(--layout-content-edge) var(--space-30);
   color: var(--color-text);
   font-size: var(--font-size-s);
