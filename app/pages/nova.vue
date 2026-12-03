@@ -775,7 +775,8 @@ onBeforeUnmount(() => {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  border-radius: var(--case-study-surface-radius);
+  overflow: hidden;
+  border-radius: var(--radius-s);
 }
 
 .case-media-frame--product-demo.case-media-frame--overview-video {
@@ -784,6 +785,7 @@ onBeforeUnmount(() => {
 
 .case-media-frame--extra-video {
   aspect-ratio: var(--nova-extra-video-ratio);
+  border-radius: var(--radius-s);
 }
 
 .case-media-content {
@@ -851,6 +853,7 @@ onBeforeUnmount(() => {
 
 .case-media-inset--library {
   aspect-ratio: var(--nova-library-video-ratio);
+  border-radius: var(--radius-s);
 }
 
 .case-media-caption {
