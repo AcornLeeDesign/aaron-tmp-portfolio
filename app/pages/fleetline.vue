@@ -188,8 +188,8 @@ onBeforeUnmount(() => {
           <div class="stat-callout"><strong>100,000,000+</strong><span>different ways to plan a single week</span></div>
           <p>Nobody can compare them all, so planners lean on habit, spreadsheets and phone calls. Fleets run on archaic software from 2000–2010, and regular software algorithms aren’t flexible to tribal knowledge. The cost is lost revenue, wasted time, and a higher driver churn rate.</p>
         </div>
-        <figure>
-          <div class="media-frame">
+        <figure class="copy">
+          <div class="stage">
             <CaseStudyImage src="/images/case-studies/fleetline/legacy-software.png" alt="Legacy planning software with dense menus, tables, and a small map" loading="lazy" />
           </div>
           <figcaption>Fig. 3. Legacy planning software.</figcaption>
