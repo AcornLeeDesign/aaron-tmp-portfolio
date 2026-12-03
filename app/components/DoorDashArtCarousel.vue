@@ -25,7 +25,7 @@ function goTo(index: number) {
       </div>
     </div>
     <figcaption class="art-carousel__footer">
-      <span class="art-carousel__caption">Fig. 17. Art direction explorations in Blender.</span>
+      <span class="art-carousel__caption">Fig. 16. Art direction explorations in Blender.</span>
       <div class="art-carousel__controls">
         <HeaderNavButton as="button" type="button" class="art-carousel__button" aria-label="Previous render" :disabled="active === 0" @click="goTo(active - 1)"><span class="art-carousel__arrow art-carousel__arrow--back" /></HeaderNavButton>
         <span aria-live="polite">{{ active + 1 }} / {{ renders.length }}</span>
