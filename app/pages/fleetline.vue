@@ -20,7 +20,6 @@ const activeSection = ref<SectionId>('overview')
 const pageRef = ref<HTMLElement | null>(null)
 let scrollFrame: number | undefined
 let sectionObserver: IntersectionObserver | undefined
-let previewResizeObserver: ResizeObserver | undefined
 // The short closing sections can both clear the activation line after a jump,
 // so a nav selection stays active until the reader scrolls on their own.
 let pinnedSection: SectionId | undefined
@@ -82,14 +81,6 @@ function scheduleSectionUpdate() {
 }
 
 onMounted(() => {
-  const firstPreview = pageRef.value?.querySelector<HTMLElement>('.first-preview')
-  if (firstPreview) {
-    previewResizeObserver = new ResizeObserver(() => {
-      pageRef.value?.style.setProperty('--fleetline-outcomes-height', `${firstPreview.getBoundingClientRect().height}px`)
-    })
-    previewResizeObserver.observe(firstPreview)
-  }
-
   const initialHash = window.location.hash.slice(1) as SectionId
   if (sections.some(section => section.id === initialHash)) {
     activeSection.value = initialHash
@@ -120,7 +111,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  previewResizeObserver?.disconnect()
   window.removeEventListener('scroll', scheduleSectionUpdate)
   document.removeEventListener('scroll', scheduleSectionUpdate, true)
   window.removeEventListener('resize', scheduleSectionUpdate)
@@ -162,7 +152,7 @@ onBeforeUnmount(() => {
       <section class="story" aria-labelledby="preview-title">
         <h2 id="preview-title" class="copy">The redesigned network map</h2>
         <figure>
-          <div class="media-frame first-preview">
+          <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" alt="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" />
           </div>
           <figcaption>Fig. 1. The redesigned network map.</figcaption>
@@ -189,7 +179,7 @@ onBeforeUnmount(() => {
           <p>Nobody can compare them all, so planners lean on habit, spreadsheets and phone calls. Fleets run on archaic software from 2000–2010, and regular software algorithms aren’t flexible to tribal knowledge. The cost is lost revenue, wasted time, and a higher driver churn rate.</p>
         </div>
         <figure class="copy">
-          <div class="stage">
+          <div class="stage stage--flush">
             <CaseStudyImage src="/images/case-studies/fleetline/legacy-software.png" alt="Legacy planning software with dense menus, tables, and a small map" loading="lazy" />
           </div>
           <figcaption>Fig. 3. Legacy planning software.</figcaption>
@@ -198,11 +188,11 @@ onBeforeUnmount(() => {
           <h2>What is Fleetline</h2>
           <p>Fleetline is an AI planning and dispatch platform. It uses software fleets already use for truck data, then recommends driver assignments with algorithms and natural-language rules.</p>
           <ul class="case-meta fact-list" aria-label="Company details">
-            <li>5M contracted ARR</li><li>15 fleets</li><li>Acquired by Optym in Aug 2026</li><li>Backed by Y Combinator, Robinhood, Bloomberg, Shopify, and others</li>
+            <li>5M contracted ARR</li><li>15 fleets</li><li>Acquired by Optym in Aug 2026</li>
           </ul>
         </div>
         <figure>
-          <div class="paired">
+          <div class="paired paired--match">
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/product-planning.png" alt="Fleetline planning table of drivers, loads, and recommended assignments" loading="lazy" /></div>
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/product-gantt.png" alt="Fleetline dispatch timeline of driver assignments" loading="lazy" /></div>
           </div>
@@ -212,20 +202,19 @@ onBeforeUnmount(() => {
 
       <section id="problem" class="story" data-case-section="problem">
         <div class="copy text-group">
-          <h2>Understanding a fleet’s network</h2>
+          <h2>Managers need a way to understand where the market lies to best take advantage of it.</h2>
           <p>Planners ask “Which driver for which load?” Managers ask a bigger question: “Is our network performing well?”</p>
           <ol class="case-numbered-list">
             <li><div><h3>Where do we grow?</h3><p>See busy markets to add drivers, protect customers, and add more contract work.</p></div></li>
             <li><div><h3>Where are we losing money?</h3><p>See underpaid routes and empty miles.</p></div></li>
             <li><div><h3>What should change?</h3><p>Act on a rule, a price, or a customer.</p></div></li>
           </ol>
-          <p>Managers need a way to understand where the market lies to best take advantage of it.</p>
         </div>
       </section>
 
       <section id="first-map" class="story" data-case-section="first-map" aria-labelledby="first-map-title">
         <div class="copy text-group">
-          <h2 id="first-map-title">The first network map</h2>
+          <h2 id="first-map-title">Before: The first network map</h2>
           <p>A forward deployed engineer built this first version. It wasn’t easy to use, and it wasn’t accessible.</p>
         </div>
         <figure>
@@ -260,10 +249,8 @@ onBeforeUnmount(() => {
           </div>
           <figcaption>Fig. 6. Unlabeled stop counts and overlapping lanes on the original map.</figcaption>
         </figure>
-        <figure class="figure--medium">
-          <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/route-map-reference.png" alt="Route map reference with arcs radiating from a single hub" loading="lazy" />
-          </div>
+        <figure class="copy">
+          <CaseStudyImage src="/images/case-studies/fleetline/route-map-reference.png" alt="Route map reference with arcs radiating from a single hub" loading="lazy" />
           <figcaption>Fig. 7. Shoutout: a route map reference.</figcaption>
         </figure>
         <div class="copy text-group">
@@ -676,7 +663,11 @@ figure img { display: block; width: 100%; height: auto; border-radius: var(--cas
 }
 figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs) auto 0; color: var(--color-subdued); font-family: var(--font-mono-ui); font-size: var(--font-size-s); line-height: var(--line-height-body); text-align: left; }
 .paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-study-media-stack-gap) var(--space-xl); align-items: start; }
+.paired--match { align-items: stretch; }
+.paired--match > .media-frame { height: 100%; }
+.paired--match > .media-frame :deep(img) { width: 100%; height: 100%; object-fit: contain; }
 .stage { padding: var(--space-xl); background: var(--fleetline-stage-background); color: var(--fleetline-stage-text); border-radius: var(--case-study-surface-radius); }
+.stage.stage--flush { padding: 0; }
 .stage--cover {
   background-color: var(--color-media-background);
   background-image:
@@ -687,7 +678,7 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 }
 .stage img { box-shadow: var(--fleetline-card-shadow); }
 
-.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; min-height: var(--fleetline-outcomes-height, auto); display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
+.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
 .outcomes__numbers { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-weight: var(--font-weight-regular); line-height: var(--line-height-heading); }
 .outcomes__metric { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); max-width: var(--fleetline-diagram-width); }
 .outcomes__metric strong { font-weight: inherit; line-height: inherit; }
