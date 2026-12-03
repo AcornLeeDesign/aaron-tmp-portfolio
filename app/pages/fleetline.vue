@@ -586,6 +586,11 @@ onBeforeUnmount(() => {
 .fleetline-case {
   --fleetline-media-width: 1800px;
   --case-copy-media-gap: var(--space-24);
+  /* Same viewport cap as Nova’s large product frames (Guardian). */
+  --fleetline-media-max-height: 90svh;
+  /* Dominant full-width screenshot ratio (1440×849). Padding sits inside this box. */
+  --fleetline-media-ratio: 1440 / 849;
+  --fleetline-media-padding: var(--space-10);
   /* Screenshots that read as detail rather than full product views. */
   --fleetline-medium-width: 1200px;
   /* Stone canvas and cards from the Fleetline deck. */
@@ -640,13 +645,19 @@ figure { margin: 0; min-width: 0; width: 100%; }
 figure.copy { width: min(var(--content-copy-width), 100%); }
 .figure--medium { width: min(var(--fleetline-medium-width), 100%); margin-inline: auto; }
 figure img { display: block; width: 100%; height: auto; border-radius: var(--case-study-surface-radius); }
-/* Large screenshots sit inside the homepage Fleetline cover, the way Nova insets product media. */
+/* Large screenshots sit inside the homepage Fleetline cover, the way Nova insets product media.
+   The frame keeps Nova’s large-block cap: aspect-ratio, 90svh max-height, and a width that
+   shrinks with that height so the block cannot grow past the viewport. */
 .media-frame {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: var(--space-10);
+  width: min(100%, calc(var(--fleetline-media-max-height) * 1440 / 849));
+  aspect-ratio: var(--fleetline-media-ratio);
+  max-height: var(--fleetline-media-max-height);
+  margin-inline: auto;
+  padding: var(--fleetline-media-padding);
   overflow: hidden;
   border-radius: var(--case-study-surface-radius);
   background-color: var(--color-media-background);
@@ -657,15 +668,17 @@ figure img { display: block; width: 100%; height: auto; border-radius: var(--cas
   background-size: cover;
 }
 .media-frame :deep(img) {
-  width: auto;
+  position: absolute;
+  inset: var(--fleetline-media-padding);
+  width: calc(100% - 2 * var(--fleetline-media-padding));
+  height: calc(100% - 2 * var(--fleetline-media-padding));
   max-width: 100%;
-  height: auto;
+  max-height: 100%;
+  object-fit: contain;
 }
 figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs) auto 0; color: var(--color-subdued); font-family: var(--font-mono-ui); font-size: var(--font-size-s); line-height: var(--line-height-body); text-align: left; }
 .paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-study-media-stack-gap) var(--space-xl); align-items: start; }
 .paired--match { align-items: stretch; }
-.paired--match > .media-frame { height: 100%; }
-.paired--match > .media-frame :deep(img) { width: 100%; height: 100%; object-fit: contain; }
 .stage { padding: var(--space-xl); background: var(--fleetline-stage-background); color: var(--fleetline-stage-text); border-radius: var(--case-study-surface-radius); }
 .stage.stage--flush { padding: 0; }
 .stage--cover {
@@ -753,7 +766,8 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
   .metric-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 639px) {
-  .stage, .media-frame { padding: var(--space-m); }
+  .fleetline-case { --fleetline-media-padding: var(--space-m); }
+  .stage { padding: var(--space-m); }
   .case-numbered-list { gap: var(--space-xl); }
   .case-numbered-list--plain { gap: var(--space-s); }
   .case-numbered-list li > div { grid-template-columns: 1fr; gap: var(--space-xs); }
