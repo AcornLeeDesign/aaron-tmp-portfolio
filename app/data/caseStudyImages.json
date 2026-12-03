@@ -520,5 +520,41 @@
     "width": 480,
     "height": 307,
     "sizes": "(min-width: 1024px) 30vw, calc(100vw - 32px)"
+  },
+  "/images/case-studies/fleetline/design-system-panel.png": {
+    "src": "/images/case-studies/fleetline/design-system-panel-600.jpg",
+    "webpSrc": "/images/case-studies/fleetline/design-system-panel-600.webp",
+    "webp": "/images/case-studies/fleetline/design-system-panel-600.webp 600w, /images/case-studies/fleetline/design-system-panel-1056.webp 1056w",
+    "fallback": "/images/case-studies/fleetline/design-system-panel-600.jpg 600w, /images/case-studies/fleetline/design-system-panel-1056.jpg 1056w",
+    "width": 600,
+    "height": 668,
+    "sizes": "(min-width: 640px) 600px, calc(100vw - 32px)"
+  },
+  "/images/case-studies/fleetline/design-system-dropdown.png": {
+    "src": "/images/case-studies/fleetline/design-system-dropdown-556.jpg",
+    "webpSrc": "/images/case-studies/fleetline/design-system-dropdown-556.webp",
+    "webp": "/images/case-studies/fleetline/design-system-dropdown-556.webp 556w",
+    "fallback": "/images/case-studies/fleetline/design-system-dropdown-556.jpg 556w",
+    "width": 556,
+    "height": 720,
+    "sizes": "(min-width: 640px) 600px, calc(100vw - 32px)"
+  },
+  "/images/case-studies/fleetline/design-system-map-markers.png": {
+    "src": "/images/case-studies/fleetline/design-system-map-markers-600.jpg",
+    "webpSrc": "/images/case-studies/fleetline/design-system-map-markers-600.webp",
+    "webp": "/images/case-studies/fleetline/design-system-map-markers-600.webp 600w, /images/case-studies/fleetline/design-system-map-markers-1052.webp 1052w",
+    "fallback": "/images/case-studies/fleetline/design-system-map-markers-600.jpg 600w, /images/case-studies/fleetline/design-system-map-markers-1052.jpg 1052w",
+    "width": 600,
+    "height": 673,
+    "sizes": "(min-width: 640px) 600px, calc(100vw - 32px)"
+  },
+  "/images/case-studies/fleetline/design-system-dashboard-card.png": {
+    "src": "/images/case-studies/fleetline/design-system-dashboard-card-600.jpg",
+    "webpSrc": "/images/case-studies/fleetline/design-system-dashboard-card-600.webp",
+    "webp": "/images/case-studies/fleetline/design-system-dashboard-card-600.webp 600w, /images/case-studies/fleetline/design-system-dashboard-card-895.webp 895w",
+    "fallback": "/images/case-studies/fleetline/design-system-dashboard-card-600.jpg 600w, /images/case-studies/fleetline/design-system-dashboard-card-895.jpg 895w",
+    "width": 600,
+    "height": 1306,
+    "sizes": "(min-width: 640px) 600px, calc(100vw - 32px)"
   }
 }

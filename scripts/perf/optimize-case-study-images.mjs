@@ -46,6 +46,10 @@ const allJobs = [
     [`fleetline/${name}.png`, [480, width], 400, '(min-width: 1024px) 400px, 45vw']),
   ['fleetline/stops-tooltip.png', [480, 962], 480, '(min-width: 640px) 480px, calc(100vw - 32px)'],
   ['fleetline/design-system-list-rows.png', [800, 1502], 600, copySizes],
+  ['fleetline/design-system-panel.png', [600, 1056], 600, copySizes],
+  ['fleetline/design-system-dropdown.png', [556], 556, copySizes],
+  ['fleetline/design-system-map-markers.png', [600, 1052], 600, copySizes],
+  ['fleetline/design-system-dashboard-card.png', [600, 895], 600, copySizes],
   ...[['rpm-view-deadhead', 1188], ['rpm-view-unique-loads', 1392], ['rpm-view-rpm', 918]].map(([name, width]) =>
     [`fleetline/${name}.png`, [480, width], 560, '(min-width: 1024px) 30vw, calc(100vw - 32px)']),
 ]

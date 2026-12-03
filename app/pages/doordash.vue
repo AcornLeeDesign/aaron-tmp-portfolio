@@ -311,8 +311,7 @@ onBeforeUnmount(() => {
 
       <section id="solution" class="story" data-case-section="solution">
         <div class="copy text-group"><h2 class="numbered-heading"><span class="numbered-heading__number">4</span><span>The end-to-end experience</span></h2><p>Merchants can enter through the status bar or a proactive toast, find guidance for their hardware, and see whether the issue is resolved. Support remains available when it persists.</p></div>
-        <DoorDashPrototype clip="before" caption="Fig. 12. Original printer troubleshooting experience." />
-        <DoorDashPrototype clip="printer-types" caption="Fig. 13. Troubleshooting across different printer types." />
+        <DoorDashPrototype clip="printer-types" caption="Fig. 12. Troubleshooting across different printer types." />
       </section>
 
       <section id="learning" class="copy story closing-section" data-case-section="learning">
@@ -338,17 +337,17 @@ onBeforeUnmount(() => {
           <h2 class="extra-heading">Extra</h2>
         </div>
         <div class="copy text-group"><h2>First build on Legacy POS</h2></div>
-        <DoorDashPrototype class="extra-legacy" clip="legacy-feature-flag" caption="Fig. 14. Troubleshooting behind a feature flag on Legacy POS, intended to track support volume, issues resolved, and time saved." />
+        <DoorDashPrototype class="extra-legacy" clip="legacy-feature-flag" caption="Fig. 13. Troubleshooting behind a feature flag on Legacy POS, intended to track support volume, issues resolved, and time saved." />
         <div class="copy text-group">
           <h2 id="printer-setup" class="project-anchor">Printer setup wizard</h2>
           <p>A first step toward self-serve, plug-and-play printer setup.</p>
         </div>
-        <DoorDashPrototype clip="printer-setup" caption="Fig. 15. Adding and setting up a printer from the POS." />
+        <DoorDashPrototype clip="printer-setup" caption="Fig. 14. Adding and setting up a printer from the POS." />
         <div class="copy text-group">
           <h2 id="prep-station-setup" class="project-anchor">Prep station setup</h2>
           <p>Merchants rarely have a laptop on hand. This exploration brings kitchen routing setup directly to the POS.</p>
         </div>
-        <DoorDashPrototype clip="prep-station" caption="Fig. 16. Configuring prep stations and kitchen routing on the POS." />
+        <DoorDashPrototype clip="prep-station" caption="Fig. 15. Configuring prep stations and kitchen routing on the POS." />
         <div class="copy text-group"><h2 id="art-direction" class="project-anchor">Art direction</h2></div>
         <DoorDashArtCarousel />
       </section>
