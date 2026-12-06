@@ -158,7 +158,7 @@ defineExpose({ open: () => {
 
 .work-sheet__row {
   display: grid;
-  grid-template-columns: var(--space-10) minmax(0, 1fr) var(--work-role-width) var(--space-24);
+  grid-template-columns: var(--space-10) minmax(0, 1fr) var(--work-role-width) minmax(var(--space-28), max-content);
   align-items: center;
   gap: var(--space-m);
 }
@@ -179,6 +179,7 @@ defineExpose({ open: () => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs);
+  white-space: nowrap;
   border-radius: var(--radius-xs);
   transition: background-color var(--transition-fast);
 }
