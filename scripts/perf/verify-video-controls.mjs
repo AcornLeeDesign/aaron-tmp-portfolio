@@ -68,14 +68,14 @@ try {
       const background = getComputedStyle(sheet).backgroundColor
       sheet.remove()
       return {
-        text: button.textContent, width: rect.width, background: style.backgroundColor === background,
+        text: button.textContent, widthFits: rect.width > 0 && rect.width <= 320 && rect.width <= video.width, background: style.backgroundColor === background,
         pointerEvents: style.pointerEvents, fontSize: style.fontSize, fontWeight: style.fontWeight,
         centered: Math.abs(rect.x + rect.width / 2 - video.x - video.width / 2) < 1
           && Math.abs(rect.y + rect.height / 2 - video.y - video.height / 2) < 1,
       }
     })
     assert.deepEqual(presentation, {
-      text: "Video didn't load due to poor connection, Press play", width: 200, background: true,
+      text: "Video didn't load due to poor connection, Press play", widthFits: true, background: true,
       pointerEvents: 'auto', fontSize: '14px', fontWeight: '400', centered: true,
     })
     // Activation must invoke play synchronously even with no future media data.

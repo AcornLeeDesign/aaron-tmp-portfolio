@@ -14,7 +14,7 @@ function setup() {
     document: { visibilityState: 'visible', addEventListener() {}, removeEventListener() {} },
     HTMLMediaElement: { HAVE_FUTURE_DATA: 3 },
   })
-  vm.runInContext(transformSync(script, { loader: 'ts' }).code + '\nthis.api = { registerVideo, unregisterVideo, syncPlayback, pauseVideo, playFromFallback };', context)
+  vm.runInContext(transformSync(script, { loader: 'ts' }).code + '\nthis.api = { registerVideo, unregisterVideo, syncPlayback, pauseVideo, playFromFallback, selectVideo };', context)
   const api = context.api
   const registered = []
   function video(top, ready = 3, caseStudy = true) {
@@ -52,7 +52,7 @@ test('canplay starts a paused clip with less than three buffered seconds', async
   } finally { c.cleanup() }
 })
 
-test('next clip preloads during playback, before the current clip finishes buffering', async () => {
+test('next clip waits for the active loop to finish buffering', async () => {
   const c = setup()
   try {
     const current = c.video(100)
@@ -61,6 +61,9 @@ test('next clip preloads during playback, before the current clip finishes buffe
     c.syncPlayback()
     assert.equal(next.loads.at(-1).load, false)
     await Promise.resolve()
+    c.syncPlayback()
+    assert.equal(next.loads.at(-1).load, false)
+    current.media.buffered.end = () => current.media.duration
     c.syncPlayback()
     assert.equal(next.loads.at(-1).load, true)
     assert.equal(far.loads.at(-1).load, false)
@@ -278,5 +281,72 @@ test('a failed toast retry offers the fallback again after another eight seconds
     await Promise.resolve()
     t.mock.timers.tick(8000)
     assert.equal(fallback.visible, true)
+  } finally { c.cleanup() }
+})
+
+
+test('case study center selection resists jitter and hands off when clearly closer', async () => {
+  const c = setup()
+  try {
+    const first = c.video(0)
+    const second = c.video(500)
+    c.syncPlayback()
+    await Promise.resolve()
+    first.media.top = -1; second.media.top = 499
+    c.syncPlayback()
+    assert.equal(first.registration.wantsPlayback, true)
+    first.media.top = -150; second.media.top = 350
+    c.syncPlayback()
+    assert.equal(second.registration.wantsPlayback, true)
+  } finally { c.cleanup() }
+})
+
+test('explicit selection wins grid ties and releases when offscreen', () => {
+  const c = setup()
+  try {
+    const panel = c.video(200)
+    const dropdown = c.video(200)
+    c.syncPlayback()
+    c.selectVideo(dropdown.registration)
+    c.syncPlayback()
+    assert.equal(dropdown.registration.wantsPlayback, true)
+    assert.equal(panel.media.paused, true)
+    dropdown.media.top = -1000
+    c.syncPlayback()
+    assert.equal(panel.registration.wantsPlayback, true)
+  } finally { c.cleanup() }
+})
+
+test('fully buffered short clips permit prefetch without an unreachable seconds threshold', async () => {
+  const c = setup()
+  try {
+    const active = c.video(100)
+    active.media.duration = 1.5
+    active.media.buffered.end = () => 1.5
+    const next = c.video(1100)
+    c.syncPlayback(); await Promise.resolve(); c.syncPlayback()
+    assert.equal(next.loads.at(-1).load, true)
+  } finally { c.cleanup() }
+})
+
+test('homepage selection still favors visibility rather than vertical center', () => {
+  const c = setup()
+  try {
+    const full = c.video(0, 3, false)
+    const partial = c.video(550, 3, false)
+    c.syncPlayback()
+    assert.equal(full.registration.wantsPlayback, true)
+    assert.equal(partial.registration.wantsPlayback, false)
+  } finally { c.cleanup() }
+})
+
+
+test('keyboard selection reveals a tile before the visibility check', () => {
+  const c = setup()
+  try {
+    const tile = c.video(19000)
+    tile.media.scrollIntoView = () => { tile.media.top = 200 }
+    c.selectVideo(tile.registration)
+    assert.equal(tile.registration.wantsPlayback, true)
   } finally { c.cleanup() }
 })

@@ -21,8 +21,7 @@ try {
   assert.equal(requested.some(u => /\/_nuxt\/index\.[^/]+\.css/.test(u)), false)
   assert.equal(await page.locator('video').evaluateAll(vs => vs.every(v => v.poster && v.getAttribute('loading') === 'lazy')), true)
 
-  // Hold the same element and track load() calls: nearby scroll reversal must
-  // preserve an unfinished buffer, not reset/recreate the source.
+  // A quick nearby scroll reversal must retain the existing source.
   await hero.evaluate(v => {
     window.retainedVideo = v
     window.videoLoads = 0
@@ -31,7 +30,7 @@ try {
     window.sourceNode = v.querySelector('source')
   })
   await hero.evaluate(v => window.scrollTo({ top: v.getBoundingClientRect().bottom + scrollY + 100, behavior: 'instant' }))
-  await page.waitForTimeout(2800)
+  await page.waitForTimeout(500)
   assert.equal(await hero.evaluate(v => v.paused && v.querySelector('source') === window.sourceNode), true)
   assert.equal(await page.evaluate(() => window.videoLoads), 0)
   await hero.scrollIntoViewIfNeeded()
@@ -44,10 +43,11 @@ try {
   await hero.scrollIntoViewIfNeeded()
   await page.waitForFunction(() => !window.retainedVideo.paused && window.retainedVideo.currentTime > .1)
   assert.equal(await hero.locator('source').count(), 1)
-  // One-screen source attachment must happen even before a video is visible.
+  // Offscreen case studies must not issue competing metadata downloads.
   const next = page.locator('video').nth(1)
   await next.evaluate(v => window.scrollTo({ top: v.getBoundingClientRect().top + scrollY - innerHeight * 1.5, behavior: 'instant' }))
-  await page.waitForFunction(() => !!document.querySelectorAll('video')[1].querySelector('source'))
+  await page.waitForTimeout(200)
+  assert.equal(await next.locator('source').count(), 0)
   assert.equal(await next.evaluate(v => v.getBoundingClientRect().top >= innerHeight && v.paused), true)
   await page.close()
 
@@ -79,9 +79,12 @@ try {
     window.partialSource = v.querySelector('source')
     window.scrollTo({ top: v.getBoundingClientRect().bottom + scrollY + 100, behavior: 'instant' })
   })
-  await slowPage.waitForTimeout(2800)
-  assert.equal(await slowPage.locator('video').first().evaluate(v => v.querySelector('source') === window.partialSource), true)
+  const savedTime = await slowPage.locator('video').first().evaluate(v => v.currentTime)
+  await slowPage.waitForTimeout(3200)
+  assert.equal(await slowPage.locator('video').first().locator('source').count(), 0)
+  await slowPage.locator('video').first().scrollIntoViewIfNeeded()
+  await slowPage.waitForFunction(savedTime => { const v = document.querySelector('video'); return !v.paused && v.currentTime > savedTime }, savedTime, { timeout: 45000 })
   await slow.close()
   assert.deepEqual(errors, [])
-  console.log('SSR lazy posters; bounded images; canplay startup on Slow 4G; near retention; far release; re-entry; one-screen preparation passed')
+  console.log('SSR lazy posters; bounded images; canplay startup on Slow 4G; quick reversal; delayed cancellation; position restoration; no speculative metadata passed')
 } finally { await browser.close() }

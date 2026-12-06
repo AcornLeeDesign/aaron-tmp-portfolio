@@ -3,6 +3,7 @@ interface VideoRegistration {
   id: number
   caseStudy: boolean
   prepare: (load: boolean) => void
+  onSelection: (selected: boolean) => void
   onPause: () => void
   video: HTMLVideoElement
   visibilityRatio: number
@@ -19,11 +20,34 @@ interface VideoRegistration {
 }
 
 const STALLED_PLAYBACK_DELAY = 8000
-const MAX_PLAYING_VIDEOS = 1
 const videoRegistrations = new Map<number, VideoRegistration>()
 let nextRegistrationId = 0
 let playbackTimer: number | undefined
 let coordinatorListenersAttached = false
+let requestedVideo: VideoRegistration | undefined
+
+function centerDistance(item: VideoRegistration) {
+  const rect = item.video.getBoundingClientRect()
+  return Math.abs(rect.top + rect.height / 2 - window.innerHeight / 2)
+}
+
+function fullyBuffered(video: HTMLVideoElement) {
+  return Number.isFinite(video.duration) && video.duration > 0
+    && video.buffered.length > 0 && video.buffered.start(0) <= .1
+    && video.buffered.end(0) >= video.duration - .1
+}
+
+function selectVideo(item: VideoRegistration) {
+  if (!item.video.isConnected || document.visibilityState !== 'visible') return
+  // Keyboard focus may still be smoothly scrolling toward an offscreen tile.
+  // Finish that movement before applying the visibility-based selection rule.
+  if (viewportVisibilityRatio(item.video) < .25) {
+    item.video.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }
+  requestedVideo = item
+  syncPlayback()
+  if (item.wantsPlayback) playVideo(item, true)
+}
 
 function viewportVisibilityRatio(video: HTMLVideoElement) {
   const rect = video.getBoundingClientRect()
@@ -89,6 +113,7 @@ function playFromFallback(registration: VideoRegistration) {
 }
 
 function pauseVideo(registration: VideoRegistration) {
+  registration.onSelection(false)
   registration.wantsPlayback = false
   registration.playbackStarted = false
   clearStalledFallback(registration)
@@ -146,7 +171,7 @@ function playVideo(registration: VideoRegistration, userInitiated = false) {
 }
 
 function syncPlayback() {
-  const candidates = document.visibilityState === 'visible'
+  const visible = document.visibilityState === 'visible'
     ? [...videoRegistrations.values()]
         .map(registration => {
           registration.visibilityRatio = viewportVisibilityRatio(registration.video)
@@ -158,18 +183,31 @@ function syncPlayback() {
           && registration.video.isConnected
         )
         .sort((a, b) =>
-          b.visibilityRatio - a.visibilityRatio
+          (a.caseStudy && b.caseStudy ? centerDistance(a) - centerDistance(b) : 0)
+          || b.visibilityRatio - a.visibilityRatio
           || a.viewportTop - b.viewportTop
           || a.id - b.id
         )
-        .slice(0, MAX_PLAYING_VIDEOS)
     : []
 
-  // Preload the next clip as soon as playback starts. Waiting for the entire
-  // current file to buffer stalls prefetch on slow connections.
-  const active = candidates[0]
-  const upcoming = document.visibilityState === 'visible' && candidates.length <= MAX_PLAYING_VIDEOS
-    && active && !active.video.paused && active.video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+  let active = visible[0]
+  const current = visible.find(item => item.wantsPlayback)
+  // A small center advantage should not cause repeated pause/play handoffs.
+  if (active?.caseStudy && current?.caseStudy
+    && centerDistance(current) <= centerDistance(active) + window.innerHeight * .08) {
+    active = current
+  }
+  // Explicit grid selection lasts while the chosen tile remains substantially visible.
+  if (requestedVideo && visible.includes(requestedVideo) && requestedVideo.visibilityRatio >= .25) {
+    active = requestedVideo
+  } else {
+    requestedVideo = undefined
+  }
+  const candidates = active ? [active] : []
+
+  // Only spend bandwidth on the next clip once the entire active loop is buffered.
+  // This works for short clips too and cannot steal bandwidth from active playback.
+  const upcoming = active && !active.video.paused && fullyBuffered(active.video)
     ? [...videoRegistrations.values()]
         .filter(item => item.caseStudy && item !== active
           && item.video.getBoundingClientRect().top >= window.innerHeight
@@ -192,6 +230,7 @@ function syncPlayback() {
 
   for (const registration of candidates) {
     registration.wantsPlayback = true
+    registration.onSelection(true)
     watchStalledPlayback(registration)
     playVideo(registration)
   }
@@ -230,11 +269,13 @@ function registerVideo(
   caseStudy: boolean,
   prepare: VideoRegistration['prepare'],
   onFallback: VideoRegistration['onFallback'] = () => {},
+  onSelection: VideoRegistration['onSelection'] = () => {},
 ) {
   const registration: VideoRegistration = {
     id: nextRegistrationId++,
     caseStudy,
     prepare,
+    onSelection,
     onPause: () => {
       // Presentation media has no manual pause UI. Recover from browser pauses
       // while leaving offscreen/hidden videos under coordinator control.
@@ -277,6 +318,7 @@ function unregisterVideo(registration: VideoRegistration) {
   registration.video.removeEventListener('pause', registration.onPause)
   registration.video.removeEventListener('playing', registration.onPlaying)
   videoRegistrations.delete(registration.id)
+  if (requestedVideo === registration) requestedVideo = undefined
 
   if (videoRegistrations.size > 0) {
     schedulePlaybackSync()
@@ -295,12 +337,18 @@ const props = withDefaults(defineProps<{
   poster?: string
   caseStudy?: boolean
   playbackGroup?: string
+  /** Allow keyboard/touch selection when several presentation clips share a grid. */
+  selectable?: boolean
   /** Set false only when a media asset has no mobile rendition. */
   mobileVariant?: boolean
 }>(), { mobileVariant: true })
 
 const videoRef = ref<HTMLVideoElement | null>(null)
 const showStalledToast = ref(false)
+const isSelected = ref(false)
+function requestPlayback() {
+  if (registration) selectVideo(registration)
+}
 const attrs = useAttrs()
 // Layout classes belong to the case-study frame; media events stay on the video.
 const videoAttrs = () => props.caseStudy
@@ -313,6 +361,15 @@ function retryFromToast() {
 const sourcesAttached = ref(false)
 const preload = ref<'none' | 'metadata' | 'auto'>('none')
 let wantsLoad = false
+let resumeTime = 0
+
+function restorePlaybackPosition() {
+  const video = videoRef.value
+  if (video && resumeTime > 0 && Number.isFinite(video.duration)) {
+    video.currentTime = Math.min(resumeTime, Math.max(0, video.duration - .1))
+    resumeTime = 0
+  }
+}
 const isMobileViewport = ref(false)
 let mobileQuery: MediaQueryList | undefined
 
@@ -320,15 +377,17 @@ function prepareMedia(load: boolean) {
   wantsLoad = load
   const video = videoRef.value
   const rect = video?.getBoundingClientRect()
-  // Retain partial buffers for two viewport heights in either direction.
+  // Retain completed nearby buffers; give unfinished downloads a short grace period.
   // Recheck geometry here (and in the timer) to avoid stale observer releases.
   const nearby = rect && rect.bottom >= -window.innerHeight * 2
     && rect.top <= window.innerHeight * 3
-  preload.value = load ? 'auto' : isWithinSourceRange ? 'metadata' : 'none'
-  if (load || isWithinSourceRange) {
+  // Case-study metadata requests also compete with the selected download.
+  const prepareMetadata = !props.caseStudy && isWithinSourceRange
+  preload.value = load ? 'auto' : prepareMetadata ? 'metadata' : 'none'
+  if (load || prepareMetadata) {
     clearSourceRelease()
     attachSources()
-  } else if (nearby) {
+  } else if (nearby && video && fullyBuffered(video)) {
     clearSourceRelease()
   } else if (sourcesAttached.value) {
     scheduleSourceRelease()
@@ -391,8 +450,9 @@ function releaseSources() {
   const video = videoRef.value
   if (!video || wantsLoad || !sourcesAttached.value) return
   const rect = video.getBoundingClientRect()
-  if (rect.bottom >= -window.innerHeight * 2 && rect.top <= window.innerHeight * 3) return
+  if (fullyBuffered(video) && rect.bottom >= -window.innerHeight * 2 && rect.top <= window.innerHeight * 3) return
 
+  resumeTime = video.currentTime
   if (registration) pauseVideo(registration)
   const transition = ++sourceTransition
   sourcesAttached.value = false
@@ -436,7 +496,7 @@ onMounted(() => {
   mobileQuery.addEventListener('change', syncViewportQuery)
   registration = registerVideo(video, Boolean(props.caseStudy), prepareMedia, visible => {
     showStalledToast.value = visible
-  })
+  }, selected => { isSelected.value = selected })
 
   observeSourceRange()
   window.addEventListener('resize', observeSourceRange)
@@ -498,6 +558,7 @@ onBeforeUnmount(() => {
       disablepictureinpicture
       controlslist="nodownload nofullscreen noremoteplayback"
       :preload="preload"
+      @loadedmetadata="restorePlaybackPosition"
       @click.prevent
       @contextmenu.prevent
       loading="lazy"
@@ -507,6 +568,14 @@ onBeforeUnmount(() => {
         <source :src="activeSrc" type="video/mp4" />
       </template>
     </video>
+    <button
+      v-if="selectable"
+      class="video-player__select"
+      type="button"
+      :aria-label="`Play: ${$attrs['aria-label'] ?? 'video'}`"
+      :aria-pressed="isSelected"
+      @click.stop="requestPlayback"
+    />
     <Transition name="video-toast">
       <button
         v-if="caseStudy && showStalledToast"
@@ -537,6 +606,20 @@ onBeforeUnmount(() => {
   border-radius: inherit;
   object-fit: inherit;
   object-position: inherit;
+}
+.video-player__select {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.video-player__select:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: calc(-1 * var(--space-1));
 }
 .video-player__toast {
   position: absolute;
