@@ -65,9 +65,8 @@ function updatePacificTime() {
 
 function readPixelToken(token: string, fallback: number) {
   const rawValue = window.getComputedStyle(document.documentElement).getPropertyValue(token)
-  const parsedValue = Number.parseFloat(rawValue)
 
-  return Number.isFinite(parsedValue) ? parsedValue : fallback
+  return cssLengthToPx(rawValue, fallback)
 }
 
 function getNavShapeElements() {
