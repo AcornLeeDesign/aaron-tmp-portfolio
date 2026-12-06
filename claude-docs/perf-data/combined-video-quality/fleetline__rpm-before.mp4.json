@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/rpm-before.mp4",
+  "source": "public/videos/originals/fleetline/rpm-before.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 10765360,
+  "bytes": 3556892,
+  "width": 1920,
+  "height": 1028,
+  "sourceWidth": 3002,
+  "sourceHeight": 1608,
+  "ssim": 0.999832,
+  "vmaf": 97.35994,
+  "frames": 880,
+  "sourceFrames": 880,
+  "duration": "15.191667",
+  "sourceDuration": "15.191667",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.999832,
+      "bytes": 3556892
+    }
+  ],
+  "sha256": "cfad8bc23cc758fe8cc54e1c495b66fa50c054c1200a5871e7804b8f890cabf6"
+}

@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/customer-performance.mp4",
+  "source": "public/videos/originals/fleetline/customer-performance.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 4428808,
+  "bytes": 1784779,
+  "width": 1920,
+  "height": 1130,
+  "sourceWidth": 3430,
+  "sourceHeight": 2020,
+  "ssim": 0.999724,
+  "vmaf": 97.220682,
+  "frames": 386,
+  "sourceFrames": 386,
+  "duration": "10.658021",
+  "sourceDuration": "10.658021",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.999724,
+      "bytes": 1784779
+    }
+  ],
+  "sha256": "852a1a69ac7e64ffd9d98d17627e63ff54160b3e485540db11476182f5b941a9"
+}

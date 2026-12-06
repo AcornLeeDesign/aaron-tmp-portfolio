@@ -3,7 +3,7 @@
 Sources can be restored from video-sources.json using `git show REF:PATH`.
 No originals are overwritten. --only filters paths; completed records are resumable.
 """
-import argparse, concurrent.futures, hashlib, json, math, os, re, subprocess
+import argparse, concurrent.futures, hashlib, json, math, os, re, shutil, subprocess
 from fractions import Fraction
 from pathlib import Path
 
@@ -50,9 +50,16 @@ def encode(item):
     rel = Path(item['file'])
     src = ROOT / 'public/videos/originals' / rel
     if not src.exists():
-        src.parent.mkdir(parents=True, exist_ok=True)
-        with src.open('wb') as f:
-            subprocess.run(['git', 'show', f"{item['ref']}:{item['path']}"], stdout=f, check=True)
+        if item['ref'] == 'local':
+            export = Path(item['path']).expanduser()
+            if not export.is_file():
+                raise FileNotFoundError(f'Restore the original export at {export} or place a backup at {src}')
+            src.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(export, src)
+        else:
+            src.parent.mkdir(parents=True, exist_ok=True)
+            with src.open('wb') as f:
+                subprocess.run(['git', 'show', f"{item['ref']}:{item['path']}"], stdout=f, check=True)
     source = probe(src, True)
     s = source['streams'][0]
     source_frames = source['frames']

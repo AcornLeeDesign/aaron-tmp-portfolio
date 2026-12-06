@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/rpm-final-mobile.mp4",
+  "source": "public/videos/originals/fleetline/rpm-final.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 211682914,
+  "bytes": 5064869,
+  "width": 1280,
+  "height": 754,
+  "sourceWidth": 3436,
+  "sourceHeight": 2026,
+  "ssim": 0.989891,
+  "vmaf": 95.884983,
+  "frames": 1755,
+  "sourceFrames": 1755,
+  "duration": "38.350000",
+  "sourceDuration": "38.350000",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.989891,
+      "bytes": 5064869
+    }
+  ],
+  "sha256": "4cb02cb877881736a40e5f69e822df8fcb5bd47b1d7d91723cced54721256298"
+}

@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/design-system-dropdown.mp4",
+  "source": "public/videos/originals/fleetline/design-system-dropdown.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 921504,
+  "bytes": 1235420,
+  "width": 548,
+  "height": 708,
+  "sourceWidth": 548,
+  "sourceHeight": 708,
+  "ssim": 0.999985,
+  "vmaf": 97.656624,
+  "frames": 362,
+  "sourceFrames": 362,
+  "duration": "10.850000",
+  "sourceDuration": "10.850000",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.999985,
+      "bytes": 1235420
+    }
+  ],
+  "sha256": "e0730726bb302d0a4f3445c99d2ad194497f08bd94cb4c87b59ce472ed3fb4a4"
+}

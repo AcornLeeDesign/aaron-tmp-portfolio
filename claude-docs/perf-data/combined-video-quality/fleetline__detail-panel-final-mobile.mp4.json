@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/detail-panel-final-mobile.mp4",
+  "source": "public/videos/originals/fleetline/detail-panel-final.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 131373431,
+  "bytes": 4294005,
+  "width": 1280,
+  "height": 736,
+  "sourceWidth": 3456,
+  "sourceHeight": 1988,
+  "ssim": 0.993982,
+  "vmaf": 96.445809,
+  "frames": 1536,
+  "sourceFrames": 1536,
+  "duration": "32.800000",
+  "sourceDuration": "32.800000",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.993982,
+      "bytes": 4294005
+    }
+  ],
+  "sha256": "39cd7f251d7021587a29ab8da2f4e3e0e6a253cdfbf9db3fba69366846ae4d0c"
+}

@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/network-map-after.mp4",
+  "source": "public/videos/originals/fleetline/network-map-after.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 158019986,
+  "bytes": 10879673,
+  "width": 1920,
+  "height": 1132,
+  "sourceWidth": 3436,
+  "sourceHeight": 2026,
+  "ssim": 0.99695,
+  "vmaf": 96.879098,
+  "frames": 2073,
+  "sourceFrames": 2073,
+  "duration": "43.725000",
+  "sourceDuration": "43.725000",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.99695,
+      "bytes": 10879673
+    }
+  ],
+  "sha256": "38b62aa52df3ec913664ad90d4bf83d4aa6af4937e61d57257e0541cfe306c35"
+}

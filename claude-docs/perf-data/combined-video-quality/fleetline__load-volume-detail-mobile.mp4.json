@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/load-volume-detail-mobile.mp4",
+  "source": "public/videos/originals/fleetline/load-volume-detail.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 6045020,
+  "bytes": 1040381,
+  "width": 1280,
+  "height": 888,
+  "sourceWidth": 1854,
+  "sourceHeight": 1286,
+  "ssim": 0.997886,
+  "vmaf": 96.757912,
+  "frames": 380,
+  "sourceFrames": 380,
+  "duration": "8.933021",
+  "sourceDuration": "8.933021",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.997886,
+      "bytes": 1040381
+    }
+  ],
+  "sha256": "9cd3eb704b1c74118c3509d140e08f27a0fb87c74dbf9bf132e5e1297f7994e5"
+}

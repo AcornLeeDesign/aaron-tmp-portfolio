@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/design-system-map-markers-mobile.mp4",
+  "source": "public/videos/originals/fleetline/design-system-map-markers.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 8883318,
+  "bytes": 1233357,
+  "width": 866,
+  "height": 966,
+  "sourceWidth": 866,
+  "sourceHeight": 966,
+  "ssim": 0.989472,
+  "vmaf": 96.147451,
+  "frames": 372,
+  "sourceFrames": 372,
+  "duration": "9.716667",
+  "sourceDuration": "9.716667",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.989472,
+      "bytes": 1233357
+    }
+  ],
+  "sha256": "e3702913f55163bd568fc5272724e183647c85fd6896c1f2e37aa49cf1946508"
+}

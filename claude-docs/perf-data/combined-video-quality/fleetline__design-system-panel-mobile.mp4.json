@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/design-system-panel-mobile.mp4",
+  "source": "public/videos/originals/fleetline/design-system-panel.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 2543529,
+  "bytes": 2440869,
+  "width": 866,
+  "height": 966,
+  "sourceWidth": 866,
+  "sourceHeight": 966,
+  "ssim": 0.999972,
+  "vmaf": 97.517962,
+  "frames": 908,
+  "sourceFrames": 908,
+  "duration": "20.683333",
+  "sourceDuration": "20.683333",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.999972,
+      "bytes": 2440869
+    }
+  ],
+  "sha256": "ff40c0513fb01fc860df8ee756293683fc1b816f877b3d0f1730a9ed95612360"
+}

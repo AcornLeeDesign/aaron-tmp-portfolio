@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/design-system-dashboard-card.mp4",
+  "source": "public/videos/originals/fleetline/design-system-dashboard-card.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 1271640,
+  "bytes": 1214069,
+  "width": 846,
+  "height": 1842,
+  "sourceWidth": 846,
+  "sourceHeight": 1842,
+  "ssim": 0.999969,
+  "vmaf": 97.620115,
+  "frames": 312,
+  "sourceFrames": 312,
+  "duration": "7.300000",
+  "sourceDuration": "7.300000",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.999969,
+      "bytes": 1214069
+    }
+  ],
+  "sha256": "511cf90aab5cbf4f5bb47e0afe80d3ccdc6c895f5a483069c4b95b6d37e22d49"
+}
