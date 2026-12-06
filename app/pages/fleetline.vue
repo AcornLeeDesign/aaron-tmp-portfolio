@@ -212,7 +212,7 @@ onBeforeUnmount(() => {
         <h2 id="preview-title" class="copy">The redesigned network map</h2>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" style="--image-ratio: 3436 / 2026" alt="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/network-map-after.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" />
           </div>
           <figcaption>Fig. 1. The redesigned network map.</figcaption>
         </figure>
@@ -278,7 +278,7 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/old-map.png" style="--image-ratio: 3428 / 2006" alt="Original network map with hundreds of overlapping lane lines across the United States" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/old-map.mp4" style="--image-ratio: 3428 / 2006" aria-label="Original network map with hundreds of overlapping lane lines across the United States" />
           </div>
           <figcaption>Fig. 5. The original network map, the forward deployed engineer’s first build.</figcaption>
         </figure>
@@ -311,13 +311,13 @@ onBeforeUnmount(() => {
         <div class="paired">
           <figure>
             <div class="media-frame">
-              <CaseStudyImage src="/images/case-studies/fleetline/load-volume-map.png" style="--image-ratio: 2434 / 1546" alt="Map markers sized by load volume with a market detail panel" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/load-volume-map.mp4" style="--image-ratio: 2434 / 1546" aria-label="Map markers sized by load volume with a market detail panel" />
             </div>
             <figcaption>Fig. 7. Load volume as the map’s comparison metric.</figcaption>
           </figure>
           <figure>
             <div class="media-frame">
-              <CaseStudyImage src="/images/case-studies/fleetline/load-volume-detail.png" style="--image-ratio: 1854 / 1286" alt="Close-up of a selected market with load volume in the detail panel" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/load-volume-detail.mp4" style="--image-ratio: 1854 / 1286" aria-label="Close-up of a selected market with load volume in the detail panel" />
             </div>
             <figcaption>Fig. 8. Opening a market for contextual data.</figcaption>
           </figure>
@@ -369,7 +369,7 @@ onBeforeUnmount(() => {
         </figure>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-final.png" style="--image-ratio: 3456 / 1988" alt="Final network map with a market selected and its detail panel open" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/detail-panel-final.mp4" style="--image-ratio: 3456 / 1988" aria-label="Final network map with a market selected and its detail panel open" />
           </div>
           <figcaption>Fig. 12. Iteration 6: the final detail panel.</figcaption>
         </figure>
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/rpm-before.png" style="--image-ratio: 3002 / 1608" alt="Map with lanes drawn at varying thickness from a selected market" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/rpm-before.mp4" style="--image-ratio: 3002 / 1608" aria-label="Map with lanes drawn at varying thickness from a selected market" />
           </div>
           <figcaption>Fig. 13. Lane thickness as the only RPM signal.</figcaption>
         </figure>
@@ -408,7 +408,7 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/rpm-final.png" style="--image-ratio: 3436 / 2026" alt="Final RPM view of the network map with colored markers and a market detail panel" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/rpm-final.mp4" style="--image-ratio: 3436 / 2026" aria-label="Final RPM view of the network map with colored markers and a market detail panel" />
           </div>
           <figcaption>Fig. 15. Iteration 4: the final RPM view.</figcaption>
         </figure>
@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
         </figure>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-insights-new.png" style="--image-ratio: 3436 / 2026" alt="Redesigned network insights page with load-volume markers and a summary panel" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/network-insights-new.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned network insights page with load-volume markers and a summary panel" />
           </div>
           <figcaption>Fig. 17. Network insights, after.</figcaption>
         </figure>
@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" style="--image-ratio: 3436 / 2026" alt="Redesigned network map with load-volume markers and a market detail panel" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/network-map-after.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned network map with load-volume markers and a market detail panel" />
           </div>
           <figcaption>Fig. 18. After.</figcaption>
         </figure>
@@ -483,19 +483,19 @@ onBeforeUnmount(() => {
         <figure>
           <div class="stage ds-bento">
             <div class="ds-bento__tile ds-bento__tile--dashboard">
-              <CaseStudyImage src="/images/case-studies/fleetline/design-system-dashboard-card.png" style="--image-ratio: 846 / 1842" alt="Network map dashboard card with load-type distribution, top states, and a spot-areas list" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-dashboard-card.mp4" style="--image-ratio: 846 / 1842" aria-label="Network map dashboard card with load-type distribution, top states, and a spot-areas list" />
               <span class="ds-bento__label">Dashboard cards</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--panel">
-              <CaseStudyImage src="/images/case-studies/fleetline/design-system-panel.png" style="--image-ratio: 866 / 966" alt="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-panel.mp4" style="--image-ratio: 866 / 966" aria-label="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" />
               <span class="ds-bento__label">Panels</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--dropdown">
-              <CaseStudyImage src="/images/case-studies/fleetline/design-system-dropdown.png" style="--image-ratio: 548 / 708" alt="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-dropdown.mp4" style="--image-ratio: 548 / 708" aria-label="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" />
               <span class="ds-bento__label">Dropdowns</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--markers">
-              <CaseStudyImage src="/images/case-studies/fleetline/design-system-map-markers.png" style="--image-ratio: 866 / 966" alt="Map markers sized and colored by load volume across the central United States" loading="lazy" />
+              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-map-markers.mp4" style="--image-ratio: 866 / 966" aria-label="Map markers sized and colored by load volume across the central United States" />
               <span class="ds-bento__label">Map markers</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--rows">
@@ -508,7 +508,7 @@ onBeforeUnmount(() => {
         <div class="copy text-group"><h2 id="customer-performance" class="project-anchor">Customer performance</h2></div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/customer-performance.png" style="--image-ratio: 3430 / 2020" alt="Customer performance page with a revenue chart and a table of loads" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/customer-performance.mp4" style="--image-ratio: 3430 / 2020" aria-label="Customer performance page with a revenue chart and a table of loads" />
           </div>
           <figcaption>Fig. 21. Customer performance.</figcaption>
         </figure>
