@@ -155,7 +155,7 @@ onBeforeUnmount(() => {
           <h1>Fleetline</h1>
           <div class="text-group">
             <h2>Helping fleet managers see their fleet, drivers, and customers</h2>
-            <p>Fleetline is an AI planning and dispatch platform for trucking fleets. I helped managers see fleet, driver, and customer analytics, worked on the scheduling page, and owned some design systems.</p>
+            <p>Fleetline is an AI planning and dispatch platform for trucking fleets. Fleet managers needed to understand their business at a glance: where to grow, where money is lost, and how drivers and customers perform. I worked alongside engineering to turn raw load data into analytics managers could act on, and owned the design system behind them.</p>
           </div>
           <ul class="case-meta" aria-label="Project details">
             <li>Rolled out to 15 fleets</li><li>Product designer</li><li>Engineering partner: Jeffrey Lin</li><li>June 2026</li>
@@ -164,11 +164,11 @@ onBeforeUnmount(() => {
       </section>
 
       <section class="story outcomes" aria-labelledby="outcomes-title">
-        <h2 id="outcomes-title" class="copy">Key outcomes</h2>
+        <h2 id="outcomes-title" class="copy">Key outcomes from network mapping analytics</h2>
         <div class="outcomes__panel">
           <div class="outcomes__numbers">
-            <div class="outcomes__metric outcomes__metric--primary"><strong>0 → weekly</strong><p class="outcomes__detail">Reported network map usage for 3 customers, from 100% dropoff to consistent weekly use</p></div>
-            <div class="outcomes__metric outcomes__metric--secondary"><strong>15 fleets</strong><p>rolled out</p></div>
+            <div class="outcomes__metric"><strong>100% dropoff → weekly usage</strong><p class="outcomes__detail">reported across 3 customers</p></div>
+            <div class="outcomes__metric"><strong>15 fleets</strong><p>rolled out</p></div>
           </div>
         </div>
       </section>
@@ -197,12 +197,7 @@ onBeforeUnmount(() => {
                     <td>Shipped</td>
                   </tr>
                   <tr>
-                    <th scope="row">4. Scheduling page</th>
-                    <td>Work on the scheduling page.</td>
-                    <td>Shipped</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">5. Design system<br /><a class="project-tag project-tag--subdued" href="#design-system">extra<span class="project-tag__arrow" aria-hidden="true" /></a></th>
+                    <th scope="row">4. Design system<br /><a class="project-tag project-tag--subdued" href="#design-system">extra<span class="project-tag__arrow" aria-hidden="true" /></a></th>
                     <td>Panels, dropdowns, map markers, list rows, dashboard cards, and more.</td>
                     <td>Shipped</td>
                   </tr>
@@ -217,7 +212,7 @@ onBeforeUnmount(() => {
         <h2 id="preview-title" class="copy">The redesigned network map</h2>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" alt="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" />
+            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" style="--image-ratio: 3436 / 2026" alt="Redesigned Fleetline network map with load-volume markers across the United States and a market detail panel" loading="lazy" />
           </div>
           <figcaption>Fig. 1. The redesigned network map.</figcaption>
         </figure>
@@ -283,7 +278,7 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/old-map.png" alt="Original network map with hundreds of overlapping lane lines across the United States" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/old-map.png" style="--image-ratio: 3428 / 2006" alt="Original network map with hundreds of overlapping lane lines across the United States" loading="lazy" />
           </div>
           <figcaption>Fig. 5. The original network map, the forward deployed engineer’s first build.</figcaption>
         </figure>
@@ -300,13 +295,12 @@ onBeforeUnmount(() => {
         </div>
         <div class="copy text-group">
           <h2>How do we best depict hotspots so managers can quickly make comparisons?</h2>
-          <ol class="case-numbered-list case-numbered-list--plain">
-            <li><p>Each blob counted every pickup and delivery stop, but nothing said so.</p></li>
-            <li><p>Comparison between markets was impossible.</p></li>
-            <li><p>Neighboring markets overlapped.</p></li>
-            <li><p>800 lanes on top crushed readability.</p></li>
-          </ol>
+          <p>Each blob counted every pickup and delivery stop, but nothing said so. Comparison between markets was impossible, neighboring markets overlapped, and 800 lanes on top crushed readability.</p>
         </div>
+        <figure class="copy">
+          <CaseStudyImage src="/images/case-studies/fleetline/old-map-issues.png" alt="Original map with overlapping stop blobs and dense lane lines" sizes="(min-width: 632px) 600px, calc(100vw - 32px)" loading="lazy" />
+          <figcaption>Fig. 6. Unlabeled stop counts and overlapping lanes on the original map.</figcaption>
+        </figure>
         <div class="copy text-group">
           <h2>Load volume on the map, context in the panel</h2>
           <ol class="case-numbered-list">
@@ -314,29 +308,31 @@ onBeforeUnmount(() => {
             <li><div><h3>Contextual data in the detail panel</h3><p>Load volume becomes the primary metric. Open details for contextual data.</p></div></li>
           </ol>
         </div>
-        <figure>
-          <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/load-volume-map.png" alt="Map markers sized by load volume with a market detail panel" loading="lazy" />
-          </div>
-          <figcaption>Fig. 6. Load volume as the map’s comparison metric.</figcaption>
-        </figure>
-        <figure class="figure--medium">
-          <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/load-volume-detail.png" alt="Close-up of a selected market with load volume in the detail panel" loading="lazy" />
-          </div>
-          <figcaption>Fig. 7. Opening a market for contextual data.</figcaption>
-        </figure>
+        <div class="paired">
+          <figure>
+            <div class="media-frame">
+              <CaseStudyImage src="/images/case-studies/fleetline/load-volume-map.png" style="--image-ratio: 2434 / 1546" alt="Map markers sized by load volume with a market detail panel" loading="lazy" />
+            </div>
+            <figcaption>Fig. 7. Load volume as the map’s comparison metric.</figcaption>
+          </figure>
+          <figure>
+            <div class="media-frame">
+              <CaseStudyImage src="/images/case-studies/fleetline/load-volume-detail.png" style="--image-ratio: 1854 / 1286" alt="Close-up of a selected market with load volume in the detail panel" loading="lazy" />
+            </div>
+            <figcaption>Fig. 8. Opening a market for contextual data.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="data" class="story" data-case-section="data">
         <div class="copy text-group">
           <h2 class="numbered-heading"><span class="numbered-heading__number">2</span><span>Surfacing contextual data for decision making</span></h2>
           <p>What data is unclear and stopping an informed decision?</p>
-          <ol class="case-numbered-list case-numbered-list--plain">
-            <li><p>Which markets does this one connect to?</p></li>
-            <li><p>Deadhead metrics, which are crucial, were missing.</p></li>
-            <li><p>RPM, a key metric in planning, was missing.</p></li>
-            <li><p>Load volume had no assigned direction (A → B, B → A).</p></li>
+          <ol class="case-numbered-list">
+            <li><div><h3>Markets</h3><p>Which markets does this one connect to?</p></div></li>
+            <li><div><h3>Deadhead</h3><p>Deadhead metrics, which are crucial, were missing.</p></div></li>
+            <li><div><h3>RPM</h3><p>RPM, a key metric in planning, was missing.</p></div></li>
+            <li><div><h3>Load direction</h3><p>Load volume had no assigned direction (A → B, B → A).</p></div></li>
           </ol>
         </div>
         <figure>
@@ -344,44 +340,38 @@ onBeforeUnmount(() => {
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/market-selected.png" alt="Selected market with connected lanes and a list of loads" loading="lazy" /></div>
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/lane-selected.png" alt="Selected lane between two markets with a list of loads" loading="lazy" /></div>
           </div>
-          <figcaption>Fig. 8. Selected market and lane views without direction, deadhead, or RPM.</figcaption>
+          <figcaption>Fig. 9. Selected market and lane views without direction, deadhead, or RPM.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Why all these metrics?</h2>
           <p>Each metric points to a different decision.</p>
         </div>
-        <figure>
-          <ul class="stage metric-actions">
+        <figure class="copy">
+          <ul class="stage stage--accent metric-actions">
             <li><p class="metric-actions__data"><span>Lane</span>400 loads out<br />150 loads back</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Find return freight, or price the repositioning in.</p></li>
             <li><p class="metric-actions__data"><span>Market</span>Outbound RPM $1.80<br />Inbound RPM $2.40</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Renegotiate rate or freight mix with the customer.</p></li>
           </ul>
-          <figcaption>Fig. 9. Directional loads and RPM lead to different actions.</figcaption>
+          <figcaption>Fig. 10. Directional loads and RPM lead to different actions.</figcaption>
         </figure>
         <div class="copy text-group"><h2>One panel for a market, another for a lane</h2></div>
         <figure>
           <div class="stage panel-compare">
             <div class="panel-compare__item">
+              <h3>Market (1 selected)</h3>
               <CaseStudyImage src="/images/case-studies/fleetline/market-panel.png" alt="Market detail panel with outbound and inbound RPM, deadhead miles, and loads" loading="lazy" />
-              <div class="panel-compare__notes">
-                <h3>Market (1 selected)</h3>
-                <ul><li>$: outbound and inbound RPM</li><li>Mi: deadhead</li><li>Rich data pulls the user to investigate further or dismiss quickly</li></ul>
-              </div>
             </div>
             <div class="panel-compare__item">
+              <h3>Lane (2 selected)</h3>
               <CaseStudyImage src="/images/case-studies/fleetline/lane-panel.png" alt="Lane detail panel for Chicago, IL and Milwaukee, WI with directional load counts and loads named by direction" loading="lazy" />
-              <div class="panel-compare__notes">
-                <h3>Lane (2 selected)</h3>
-                <ul><li>Bidirectional load data from lanes between selected markets</li><li>Filter by direction</li><li>Loads are named by direction instead of ID#</li></ul>
-              </div>
             </div>
           </div>
-          <figcaption>Fig. 10. Market and lane detail panels.</figcaption>
+          <figcaption>Fig. 11. Market and lane detail panels.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-final.png" alt="Final network map with a market selected and its detail panel open" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/detail-panel-final.png" style="--image-ratio: 3456 / 1988" alt="Final network map with a market selected and its detail panel open" loading="lazy" />
           </div>
-          <figcaption>Fig. 11. Iteration 6: the final detail panel.</figcaption>
+          <figcaption>Fig. 12. Iteration 6: the final detail panel.</figcaption>
         </figure>
       </section>
 
@@ -397,9 +387,9 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/rpm-before.png" alt="Map with lanes drawn at varying thickness from a selected market" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/rpm-before.png" style="--image-ratio: 3002 / 1608" alt="Map with lanes drawn at varying thickness from a selected market" loading="lazy" />
           </div>
-          <figcaption>Fig. 12. Lane thickness as the only RPM signal.</figcaption>
+          <figcaption>Fig. 13. Lane thickness as the only RPM signal.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Color by view, scale by load count</h2>
@@ -411,16 +401,16 @@ onBeforeUnmount(() => {
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-unique-loads.png" alt="Unique loads view with markers sized by load count" loading="lazy" /><p>Unique loads</p></div>
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-rpm.png" alt="RPM view with markers labeled by rate per mile" loading="lazy" /><p>RPM</p></div>
           </div>
-          <figcaption>Fig. 13. Deadhead, unique loads, and RPM views share one visual scale.</figcaption>
+          <figcaption>Fig. 14. Deadhead, unique loads, and RPM views share one visual scale.</figcaption>
         </figure>
         <div class="copy text-group">
-          <h2>Final map pattern</h2>
+          <h2>After: RPM at a glance</h2>
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/rpm-final.png" alt="Final RPM view of the network map with colored markers and a market detail panel" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/rpm-final.png" style="--image-ratio: 3436 / 2026" alt="Final RPM view of the network map with colored markers and a market detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 14. Iteration 4: the final RPM view.</figcaption>
+          <figcaption>Fig. 15. Iteration 4: the final RPM view.</figcaption>
         </figure>
       </section>
 
@@ -433,13 +423,13 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/network-insights-old.png" alt="Original network insights page with a map of market points and tables" loading="lazy" />
           </div>
-          <figcaption>Fig. 15. Network insights, before.</figcaption>
+          <figcaption>Fig. 16. Network insights, before.</figcaption>
         </figure>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-insights-new.png" alt="Redesigned network insights page with load-volume markers and a summary panel" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/network-insights-new.png" style="--image-ratio: 3436 / 2026" alt="Redesigned network insights page with load-volume markers and a summary panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 16. Network insights, after.</figcaption>
+          <figcaption>Fig. 17. Network insights, after.</figcaption>
         </figure>
       </section>
 
@@ -449,9 +439,9 @@ onBeforeUnmount(() => {
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" alt="Redesigned network map with load-volume markers and a market detail panel" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/network-map-after.png" style="--image-ratio: 3436 / 2026" alt="Redesigned network map with load-volume markers and a market detail panel" loading="lazy" />
           </div>
-          <figcaption>Fig. 17. After.</figcaption>
+          <figcaption>Fig. 18. After.</figcaption>
         </figure>
       </section>
 
@@ -484,55 +474,50 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/design-in-product.png" alt="Code editor with an agent conversation beside a running prototype of the network map" loading="lazy" />
           </div>
-          <figcaption>Fig. 18. Prototyping in the product with real fleet data.</figcaption>
+          <figcaption>Fig. 19. Prototyping in the product with real fleet data.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2 id="design-system" class="project-anchor">Design system contributions</h2>
           <p>Panels, dropdowns, map markers, list rows, dashboard cards, and more.</p>
         </div>
-        <figure class="copy">
-          <div class="stage">
-            <CaseStudyImage src="/images/case-studies/fleetline/design-system-panel.png" alt="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" loading="lazy" />
+        <figure>
+          <div class="stage ds-bento">
+            <div class="ds-bento__tile ds-bento__tile--dashboard">
+              <CaseStudyImage src="/images/case-studies/fleetline/design-system-dashboard-card.png" style="--image-ratio: 846 / 1842" alt="Network map dashboard card with load-type distribution, top states, and a spot-areas list" loading="lazy" />
+              <span class="ds-bento__label">Dashboard cards</span>
+            </div>
+            <div class="ds-bento__tile ds-bento__tile--panel">
+              <CaseStudyImage src="/images/case-studies/fleetline/design-system-panel.png" style="--image-ratio: 866 / 966" alt="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" loading="lazy" />
+              <span class="ds-bento__label">Panels</span>
+            </div>
+            <div class="ds-bento__tile ds-bento__tile--dropdown">
+              <CaseStudyImage src="/images/case-studies/fleetline/design-system-dropdown.png" style="--image-ratio: 548 / 708" alt="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" loading="lazy" />
+              <span class="ds-bento__label">Dropdowns</span>
+            </div>
+            <div class="ds-bento__tile ds-bento__tile--markers">
+              <CaseStudyImage src="/images/case-studies/fleetline/design-system-map-markers.png" style="--image-ratio: 866 / 966" alt="Map markers sized and colored by load volume across the central United States" loading="lazy" />
+              <span class="ds-bento__label">Map markers</span>
+            </div>
+            <div class="ds-bento__tile ds-bento__tile--rows">
+              <CaseStudyImage src="/images/case-studies/fleetline/design-system-list-rows.png" alt="Lane list row components for Chicago to Milwaukee and Milwaukee to Arizona" sizes="(min-width: 640px) 66vw, 100vw" loading="lazy" />
+              <span class="ds-bento__label">List rows</span>
+            </div>
           </div>
-          <figcaption>Fig. 19. Panels.</figcaption>
-        </figure>
-        <figure class="copy">
-          <div class="stage">
-            <CaseStudyImage src="/images/case-studies/fleetline/design-system-dropdown.png" alt="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" loading="lazy" />
-          </div>
-          <figcaption>Fig. 20. Dropdowns.</figcaption>
-        </figure>
-        <figure class="copy">
-          <div class="stage">
-            <CaseStudyImage src="/images/case-studies/fleetline/design-system-map-markers.png" alt="Map markers sized and colored by load volume across the central United States" loading="lazy" />
-          </div>
-          <figcaption>Fig. 21. Map markers.</figcaption>
-        </figure>
-        <figure class="copy">
-          <div class="stage">
-            <CaseStudyImage src="/images/case-studies/fleetline/design-system-list-rows.png" alt="Lane list row components for Chicago to Milwaukee and Milwaukee to Arizona" loading="lazy" />
-          </div>
-          <figcaption>Fig. 22. List row components.</figcaption>
-        </figure>
-        <figure class="copy">
-          <div class="stage">
-            <CaseStudyImage src="/images/case-studies/fleetline/design-system-dashboard-card.png" alt="Network map dashboard card with load-type distribution, top states, and a spot-areas list" loading="lazy" />
-          </div>
-          <figcaption>Fig. 23. Dashboard cards.</figcaption>
+          <figcaption>Fig. 20. Panels, dropdowns, map markers, list rows, and dashboard cards.</figcaption>
         </figure>
         <div class="copy text-group"><h2 id="customer-performance" class="project-anchor">Customer performance</h2></div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/customer-performance.png" alt="Customer performance page with a revenue chart and a table of loads" loading="lazy" />
+            <CaseStudyImage src="/images/case-studies/fleetline/customer-performance.png" style="--image-ratio: 3430 / 2020" alt="Customer performance page with a revenue chart and a table of loads" loading="lazy" />
           </div>
-          <figcaption>Fig. 24. Customer performance.</figcaption>
+          <figcaption>Fig. 21. Customer performance.</figcaption>
         </figure>
         <div class="copy text-group"><h2 id="driver-performance" class="project-anchor">Driver performance</h2></div>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/driver-performance.png" alt="Driver performance table with utilization and revenue per driver" loading="lazy" />
           </div>
-          <figcaption>Fig. 25. Driver performance.</figcaption>
+          <figcaption>Fig. 22. Driver performance.</figcaption>
         </figure>
       </section>
     </div>
@@ -548,8 +533,6 @@ onBeforeUnmount(() => {
   /* Dominant full-width screenshot ratio (1440×849). Padding sits inside this box. */
   --fleetline-media-ratio: 1440 / 849;
   --fleetline-media-padding: var(--space-10);
-  /* Screenshots that read as detail rather than full product views. */
-  --fleetline-medium-width: 1200px;
   /* Stone canvas and cards from the Fleetline deck. */
   --fleetline-stage-background: #fafaf9;
   --fleetline-stage-text: #1c1917;
@@ -557,12 +540,11 @@ onBeforeUnmount(() => {
   --fleetline-card-background: #fff;
   --fleetline-card-border: #e7e5e4;
   --fleetline-card-shadow: 0 var(--space-1) var(--space-3) rgb(0 0 0 / 5%);
-  /* Deck section-divider stone. */
-  --fleetline-panel-background: #44403c;
+  /* Outcomes panel uses the Fleetline accent blue. */
+  --fleetline-panel-background: var(--fleetline-accent);
   --fleetline-accent: #2563eb;
   --fleetline-accent-text: #fff;
   --fleetline-number-size: var(--space-10);
-  --fleetline-stat-primary-size: 48px;
   --fleetline-stat-secondary-size: var(--font-size-xxl);
   /* Term tag from the deck, reused on metric samples. */
   --fleetline-tag-load-background: #e7e5e4;
@@ -599,28 +581,32 @@ p { margin: 0; }
 .story { width: 100%; display: flex; flex-direction: column; gap: var(--case-study-content-gap); scroll-margin-top: calc(var(--layout-header-clearance) + var(--space-m)); }
 .story.copy { width: min(var(--content-copy-width), 100%); gap: var(--space-m); }
 .story > :is(figure, .paired) + .copy { margin-top: calc(var(--case-copy-media-gap) - var(--case-study-content-gap)); }
+/* Nova’s standard: every new heading block gets the full copy gap, even after text or quotes.
+   The “Extra” label stays tight to the heading it introduces. */
+.story > :is(.evidence-group, .text-group:not(:has(.extra-heading))) + .text-group { margin-top: calc(var(--case-copy-media-gap) - var(--case-study-content-gap)); }
 .story > :is(figure, .paired) + :is(figure, .paired) { margin-top: calc(var(--case-study-media-stack-gap) - var(--case-study-content-gap)); }
 .overview { gap: var(--case-copy-media-gap); scroll-margin-top: var(--layout-header-clearance); }
 
 figure { margin: 0; min-width: 0; width: 100%; }
 figure.copy { width: min(var(--content-copy-width), 100%); }
-.figure--medium { width: min(var(--fleetline-medium-width), 100%); margin-inline: auto; }
 figure img { display: block; width: 100%; height: auto; border-radius: var(--case-study-surface-radius); }
 /* Large screenshots sit inside the homepage Fleetline cover, the way Nova insets product media.
-   The frame keeps Nova’s large-block cap: aspect-ratio, 90svh max-height, and a width that
-   shrinks with that height so the block cannot grow past the viewport. */
+   Like Nova’s product-demo frames: full width, aspect-ratio, and a 90svh max-height, so a
+   short viewport makes the block shorter rather than narrower. */
 .media-frame {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(100%, calc(var(--fleetline-media-max-height) * 1440 / 849));
+  width: 100%;
   aspect-ratio: var(--fleetline-media-ratio);
   max-height: var(--fleetline-media-max-height);
   margin-inline: auto;
   padding: var(--fleetline-media-padding);
   overflow: hidden;
-  border-radius: var(--radius-s);
+  /* Size container so the image can fit itself to the padded area (cqw/cqh below). */
+  container-type: size;
+  border-radius: var(--case-study-surface-radius);
   background-color: var(--color-media-background);
   background-image:
     linear-gradient(var(--fleetline-media-shade), var(--fleetline-media-shade)),
@@ -628,21 +614,27 @@ figure img { display: block; width: 100%; height: auto; border-radius: var(--cas
   background-position: center;
   background-size: cover;
 }
-.media-frame :deep(img) {
+/* The media box is the largest box of the media's own ratio (--image-ratio, set by
+   CaseStudyImage or on the VideoPlayer) that fits the padded area, centered with auto margins.
+   Sizing from the frame rather than the srcset's intrinsic size keeps it full-size in every
+   browser, and the corner radius lands on the visible pixels instead of letterbox edges.
+   The doubled class outranks VideoPlayer's own position: relative. */
+.media-frame :deep(:is(img, .video-player.video-player--case-study)) {
   position: absolute;
   inset: var(--fleetline-media-padding);
-  width: calc(100% - 2 * var(--fleetline-media-padding));
-  height: calc(100% - 2 * var(--fleetline-media-padding));
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius-s);
+  width: min(100cqw, 100cqh * var(--image-ratio, 1440 / 849));
+  height: auto;
+  aspect-ratio: var(--image-ratio, 1440 / 849);
+  margin: auto;
+  overflow: hidden;
+  border-radius: var(--case-study-surface-radius);
 }
 figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs) auto 0; color: var(--color-subdued); font-family: var(--font-mono-ui); font-size: var(--font-size-s); line-height: var(--line-height-body); text-align: left; }
 .paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-study-media-stack-gap) var(--space-xl); align-items: start; }
 .paired--match { align-items: stretch; }
 .stage { padding: var(--space-xl); background: var(--fleetline-stage-background); color: var(--fleetline-stage-text); border-radius: var(--case-study-surface-radius); }
 .stage.stage--flush { padding: 0; }
+.stage--accent { background: var(--fleetline-accent); }
 .stage--cover {
   background-color: var(--color-media-background);
   background-image:
@@ -653,14 +645,11 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 }
 .stage img { box-shadow: var(--fleetline-card-shadow); }
 
-.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
+.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--fleetline-panel-background); color: var(--fleetline-accent-text); border-radius: var(--case-study-surface-radius); text-align: center; line-height: var(--line-height-heading); }
 .outcomes__numbers { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); font-weight: var(--font-weight-regular); line-height: var(--line-height-heading); }
 .outcomes__metric { display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); max-width: var(--fleetline-diagram-width); }
-.outcomes__metric strong { font-weight: inherit; line-height: inherit; }
+.outcomes__metric strong { font-size: var(--fleetline-stat-secondary-size); font-weight: inherit; line-height: inherit; text-wrap: balance; }
 .outcomes__metric p { margin: 0; font-weight: inherit; line-height: inherit; }
-.outcomes__metric--primary strong { font-size: var(--fleetline-stat-primary-size); }
-.outcomes__metric--primary p { font-size: var(--font-size-m); }
-.outcomes__metric--secondary strong { font-size: var(--fleetline-stat-secondary-size); }
 .outcomes__detail { max-width: var(--fleetline-outcome-detail-width); }
 
 .factor-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s) var(--space-xl); counter-reset: factor; }
@@ -676,12 +665,13 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .case-numbered-list li > div { display: grid; grid-template-columns: var(--case-list-columns); align-items: baseline; gap: var(--space-10); }
 .case-numbered-list--plain { gap: var(--space-s); }
 
-.bullet-list, .metric-card ul, .panel-compare__notes ul { display: flex; flex-direction: column; gap: var(--space-xxs); padding-left: var(--space-m); list-style: disc; }
+.bullet-list, .metric-card ul { display: flex; flex-direction: column; gap: var(--space-xxs); padding-left: var(--space-m); list-style: disc; }
 
 .evidence-group { display: flex; flex-direction: column; gap: var(--space-m); }
 .evidence-card { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; padding: var(--space-s) var(--space-m); border-radius: var(--case-study-surface-radius); background: var(--color-surface); }
 .evidence-card blockquote { margin: 0; }
-.evidence-card figcaption { width: 100%; margin: 0; text-align: right; font-size: var(--font-size-xs); }
+/* Match Nuance’s quote attribution: body sans at the small size, not the mono figure caption. */
+.evidence-card figcaption { width: 100%; margin: 0; text-align: right; font-family: inherit; font-size: var(--font-size-s); }
 
 .tradeoffs { display: flex; flex-direction: column; gap: var(--space-xxs); }
 .tradeoffs li { display: grid; grid-template-columns: var(--space-m) 1fr; gap: var(--space-s); }
@@ -692,25 +682,42 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .metric-compare { display: flex; flex-direction: column; gap: var(--space-m); width: 100%; }
 .metric-card { display: flex; flex-direction: column; gap: var(--space-s); height: 100%; padding: var(--space-m); background: var(--fleetline-card-background); border: 1px solid var(--fleetline-card-border); border-radius: var(--case-study-surface-radius); }
 .metric-card ul { color: var(--fleetline-stage-subdued); }
-.metric-card__sample { display: flex; flex-direction: column; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-s); border-top: 1px solid var(--fleetline-card-border); font-family: var(--font-mono-ui); font-size: var(--font-size-xs); }
+.metric-card__sample { display: flex; flex-direction: column; gap: var(--space-xs); margin-top: auto; padding-top: var(--space-s); border-top: 1px solid var(--fleetline-card-border); font-size: var(--font-size-xs); }
 .metric-card__sample p { display: flex; flex-wrap: wrap; gap: var(--space-s); }
 .metric-card__sample strong { font-weight: var(--font-weight-medium); }
 .metric-card__split span { padding: 0 var(--space-xs); border-radius: var(--radius-xs); background: var(--fleetline-tag-load-background); }
 
 .metric-actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-m); }
 .metric-actions li { width: min(var(--fleetline-diagram-width), 100%); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-m); padding: var(--space-m); background: var(--fleetline-card-background); border: 1px solid var(--fleetline-card-border); border-radius: var(--case-study-surface-radius); }
-.metric-actions__data { font-family: var(--font-mono-ui); }
 .metric-actions__data span { display: block; color: var(--fleetline-stage-subdued); font-size: var(--font-size-xs); }
 .metric-actions__arrow { color: var(--fleetline-accent); font-size: var(--font-size-l); }
 
-.panel-compare { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; gap: var(--space-12); }
-.panel-compare__item { display: flex; flex-direction: column; gap: var(--space-m); width: min(var(--fleetline-panel-width), 100%); }
-.panel-compare__notes { display: flex; flex-direction: column; gap: var(--space-xs); }
-.panel-compare__notes h3 { font-family: var(--font-mono-ui); font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); color: var(--fleetline-stage-subdued); }
+/* Two labeled panels side by side (wrapping when they do not fit), with roomier edge padding than other stages. */
+.panel-compare { padding: var(--space-16); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-12) var(--space-16); }
+.panel-compare__item { display: flex; flex-direction: column; gap: var(--space-s); width: min(var(--fleetline-panel-width), 100%); }
+
+/* Design system bento: one stage, components cropped into tiles. The dashboard card runs the full
+   height on the left; the wide map markers and list rows span the two right columns. The wider
+   left column keeps the tall card close to its natural shape, so cover barely crops it. */
+.ds-bento { padding: var(--space-16); display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); grid-template-areas: "dashboard panel dropdown" "dashboard markers markers" "dashboard rows rows"; gap: var(--space-m); }
+.ds-bento__tile { position: relative; overflow: hidden; border-radius: var(--case-study-surface-radius); background: var(--fleetline-card-background); box-shadow: var(--fleetline-card-shadow); }
+/* Videos crop like the images: the player passes object-fit/position through to its <video>. */
+.ds-bento__tile :deep(:is(img, .video-player.video-player--case-study)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; box-shadow: none; }
+.ds-bento__tile--dashboard { grid-area: dashboard; }
+.ds-bento__tile--panel { grid-area: panel; aspect-ratio: 5 / 6; }
+.ds-bento__tile--dropdown { grid-area: dropdown; aspect-ratio: 5 / 6; }
+.ds-bento__tile--markers { grid-area: markers; aspect-ratio: 2 / 1; }
+.ds-bento__tile--markers :deep(:is(img, .video-player)) { object-position: center; }
+/* List rows keep their natural strip shape, so nothing is cropped. */
+.ds-bento__tile--rows { grid-area: rows; aspect-ratio: 800 / 152; }
+.ds-bento__tile--rows :deep(img) { object-position: center; }
+.ds-bento__label { pointer-events: none; position: absolute; left: var(--space-s); bottom: var(--space-s); padding: var(--space-xxs) var(--space-s); border-radius: var(--radius-pill); background: var(--fleetline-card-background); font-size: var(--font-size-xs); box-shadow: var(--fleetline-card-shadow); }
 
 .view-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-xl); }
 .view-trio > div { display: flex; flex-direction: column; gap: var(--space-xs); }
-.view-trio p { font-family: var(--font-mono-ui); font-size: var(--font-size-xs); color: var(--fleetline-stage-subdued); }
+/* The three exports differ slightly in height (300–334px at 480 wide); crop to the shortest so the row lines up. */
+.view-trio :deep(img) { width: 100%; aspect-ratio: 480 / 300; object-fit: cover; }
+.view-trio p { font-size: var(--font-size-xs); color: var(--fleetline-stage-subdued); }
 .stage--cover.view-trio p { color: var(--color-subdued); }
 
 .numbered-heading { position: relative; }
@@ -749,6 +756,7 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
   .numbered-heading__number { position: static; flex-shrink: 0; }
   .outcomes__panel { padding: var(--space-10) var(--space-m); }
   .paired { grid-template-columns: 1fr; }
+  .ds-bento { padding: var(--space-xl); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "dashboard panel" "dashboard dropdown" "markers markers" "rows rows"; }
 }
 @media (max-width: 639px) {
   .fleetline-case { --fleetline-media-padding: var(--space-m); }
@@ -756,8 +764,13 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
   .case-numbered-list { gap: var(--space-xl); }
   .case-numbered-list--plain { gap: var(--space-s); }
   .case-numbered-list li > div { grid-template-columns: 1fr; gap: var(--space-xs); }
-  .panel-compare, .view-trio { grid-template-columns: 1fr; }
-  .panel-compare__item { margin-inline: auto; }
+  .view-trio { grid-template-columns: 1fr; }
+  .panel-compare { padding: var(--space-xl); }
+  .ds-bento { padding: var(--space-m); grid-template-columns: 1fr; grid-template-areas: "dashboard" "panel" "dropdown" "markers" "rows"; }
+  .ds-bento__tile--dashboard { aspect-ratio: 3 / 4; }
+  .ds-bento__tile--markers { aspect-ratio: 4 / 3; }
+  /* The strip is too thin at phone width for its label; crop the sides instead. */
+  .ds-bento__tile--rows { aspect-ratio: 3 / 1; }
   .metric-actions li { grid-template-columns: 1fr; gap: var(--space-xs); }
   .metric-actions__arrow { transform: rotate(90deg); justify-self: start; }
 }
