@@ -416,15 +416,19 @@ onBeforeUnmount(() => {
 
       <section id="insights" class="story" data-case-section="insights">
         <div class="copy text-group">
-          <h2 class="numbered-heading"><span class="numbered-heading__number">4</span><span>Extended cut: network insights</span></h2>
-          <p>A holistic view of the network.</p>
+          <h2 class="numbered-heading"><span class="numbered-heading__number">4</span><span>Network insights</span></h2>
+          <p>Beyond individual markets and lanes, managers needed a view of the whole network. Where was work concentrated, how much depended on spot freight, and where were trucks running empty?</p>
         </div>
         <figure>
           <div class="media-frame">
-            <CaseStudyImage src="/images/case-studies/fleetline/network-insights-old.png" alt="Original network insights page with a map of market points and tables" loading="lazy" />
+            <VideoPlayer case-study src="/videos/fleetline/old-map.mp4" style="--image-ratio: 3428 / 2006" aria-label="Original network insights with spot freight, deadhead, and state activity tables below the map" />
           </div>
           <figcaption>Fig. 16. Network insights, before.</figcaption>
         </figure>
+        <div class="copy text-group">
+          <h2>A network overview with a starting point for action</h2>
+          <p>I brought the mix of spot and contract loads, the busiest states, and lanes with the most empty miles into a summary panel alongside the map. Managers could scan the network, then use the ranked lists to decide where to investigate.</p>
+        </div>
         <figure>
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/network-insights-new.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned network insights page with load-volume markers and a summary panel" />
