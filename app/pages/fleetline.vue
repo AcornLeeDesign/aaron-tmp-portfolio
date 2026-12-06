@@ -574,6 +574,8 @@ onBeforeUnmount(() => {
   --fleetline-diagram-width: 720px;
   /* Projects table measure shared with the DoorDash overview table. */
   --fleetline-project-table-width: 1152px;
+  /* Below this the three columns get too cramped, so the table scrolls instead. */
+  --project-table-min-width: 800px;
   /* Shade over the homepage cover so product screenshots sit on a dark field. */
   --fleetline-media-shade: rgb(0 0 0 / 50%);
   padding: calc(var(--layout-header-clearance) + var(--space-m)) var(--layout-content-edge) var(--space-30);
@@ -726,9 +728,11 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
   .project-scope__scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .project-scope__scroll--active { scrollbar-color: var(--color-border) transparent; }
 }
-.project-scope__track { width: max-content; padding-left: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); padding-right: var(--space-50); }
+/* The table starts on the copy column and shrinks to fit the viewport (keeping the page edge on the
+   right), down to a readable minimum; only below that does the row scroll sideways. */
+.project-scope__track { --project-scope-inset: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); width: max-content; padding-left: var(--project-scope-inset); padding-right: var(--layout-content-edge); }
 .project-scope__scroll:focus-visible { outline: 1px solid var(--color-subdued); }
-.project-scope__table { width: var(--fleetline-project-table-width); table-layout: fixed; border-collapse: collapse; text-align: left; }
+.project-scope__table { width: clamp(var(--project-table-min-width), 100vw - var(--project-scope-inset) - var(--layout-content-edge), var(--fleetline-project-table-width)); table-layout: fixed; border-collapse: collapse; text-align: left; }
 .project-scope__table th, .project-scope__table td { vertical-align: top; padding: 0 var(--space-10) var(--space-l) 0; }
 .project-scope__table th:last-child, .project-scope__table td:last-child { padding-right: 0; }
 .project-scope__table th { font-weight: var(--font-weight-medium); }

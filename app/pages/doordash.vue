@@ -386,6 +386,8 @@ onBeforeUnmount(() => {
   --doordash-quote-width: 480px;
   /* Four readable columns at the Figma overview table's intended scale. */
   --doordash-project-table-width: 1152px;
+  /* Below this the three columns get too cramped, so the table scrolls instead. */
+  --project-table-min-width: 800px;
   --doordash-quote-text: #1c1f24;
   /* Neutral gray that keeps AA contrast on the white quote cards. */
   --doordash-quote-attribution: #6b6b6b;
@@ -442,9 +444,11 @@ blockquote footer { color: var(--doordash-quote-attribution); text-align: right;
   .project-scope__scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .project-scope__scroll--active { scrollbar-color: var(--color-border) transparent; }
 }
-.project-scope__track { width: max-content; padding-left: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); padding-right: var(--space-50); }
+/* The table starts on the copy column and shrinks to fit the viewport (keeping the page edge on the
+   right), down to a readable minimum; only below that does the row scroll sideways. */
+.project-scope__track { --project-scope-inset: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); width: max-content; padding-left: var(--project-scope-inset); padding-right: var(--layout-content-edge); }
 .project-scope__scroll:focus-visible { outline: 1px solid var(--color-subdued); }
-.project-scope__table { width: var(--doordash-project-table-width); table-layout: fixed; border-collapse: collapse; text-align: left; }
+.project-scope__table { width: clamp(var(--project-table-min-width), 100vw - var(--project-scope-inset) - var(--layout-content-edge), var(--doordash-project-table-width)); table-layout: fixed; border-collapse: collapse; text-align: left; }
 .project-scope__table th, .project-scope__table td { vertical-align: top; padding: 0 var(--space-10) var(--space-l) 0; }
 .project-scope__table th:last-child, .project-scope__table td:last-child { padding-right: 0; }
 .project-scope__table th { font-weight: var(--font-weight-medium); }
