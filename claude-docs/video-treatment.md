@@ -2,7 +2,11 @@
 
 All playback uses `app/components/VideoPlayer.vue`. The player selects one MP4 rendition in JavaScript: `-mobile.mp4` at widths up to 639px, desktop otherwise. Every delivery video has both paths, including sources narrower than 1280px (those are never upscaled). WebM is unnecessary for the current H.264 browser targets and is not shipped.
 
-The shared coordinator permits one playing video on every screen. Comparison groups do not bypass the limit. Posters stay lazy on both the homepage and case studies. Only the selected clip and, after it finishes buffering, the nearest upcoming case-study clip may load. Deselected unfinished downloads are cancelled immediately; completed buffers release after 2.5 seconds. Release callbacks check coordinator ownership. SPA unmount clears source URLs and calls `load()` to cancel detached requests. `/videos/**` gets immutable one-year cache headers in both Nuxt and Vercel configuration.
+The shared coordinator permits one playing video on every screen. Homepage selection still follows visible area; case studies use distance to the vertical viewport center with an 8%-of-viewport handoff margin to prevent scroll jitter. Fleetline design-system tiles have keyboard/touch-accessible selection buttons so equal-height neighbors cannot permanently starve one another. Explicit selection releases once the chosen tile is less than 25% visible.
+
+Case studies attach sources only for the selected clip and, once its complete loop is buffered, the nearest upcoming clip within one screen below. This intentionally prioritizes uninterrupted active playback over speculative startup speed. Unfinished deselected sources release after a 2.5-second grace period, including nearby clips; completed nearby buffers remain available. On release, playback time is saved and restored when metadata loads again. Source transitions and release callbacks recheck ownership. SPA unmount clears source URLs and calls `load()` to cancel detached requests. `/videos/**` gets immutable one-year cache headers in both Nuxt and Vercel configuration.
+
+Run `AUDIT_URL=http://127.0.0.1:4303 node scripts/perf/verify-fleetline-throttled.mjs` against a fresh production build for desktop 9 Mbps/4x CPU, desktop 1.6 Mbps/4x CPU, and phone 1.6 Mbps/6x CPU checks. The script checks all 14 placements (13 unique clips), explicit grid selection, media advancement, correct rendition, console errors, and the single-player limit. Results default to `/tmp/fleetline-throttled-results.json`.
 
 ## Reproduce the encodes
 
@@ -14,7 +18,7 @@ python3 scripts/perf/encode-videos.py
 python3 scripts/perf/encode-videos.py --only doordash/before --jobs 1
 ```
 
-`scripts/perf/video-sources.json` records the Git revision and path of the best available local source for every clip. The batch driver restores missing sources with `git show` into `public/videos/originals/`. These backups are ignored by Git and excluded from production static assets. They are preserved exports, not necessarily uncompressed masters. Earlier 60fps exports are used for Gameboy, Manta, Pen, and Wiggle instead of the later 30fps derivatives.
+`scripts/perf/video-sources.json` records the Git revision and path of the best available local source for every clip. The batch driver restores missing Git-backed sources with `git show` into `public/videos/originals/`. Fleetline entries with `ref: "local"` copy the original export from their recorded path (expanding `~`). On another machine, provide those exports or populate the matching backup paths first; originals are not included in a clone. These backups are ignored by Git and excluded from production static assets. They are preserved exports, not necessarily uncompressed masters. Earlier 60fps exports are used for Gameboy, Manta, Pen, and Wiggle instead of the later 30fps derivatives.
 
 The user-requested combined-media recipe supersedes the older CRF/2560px/WebM treatment:
 
