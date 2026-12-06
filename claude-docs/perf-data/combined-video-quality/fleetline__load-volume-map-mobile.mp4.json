@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/load-volume-map-mobile.mp4",
+  "source": "public/videos/originals/fleetline/load-volume-map.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 11456907,
+  "bytes": 1416167,
+  "width": 1280,
+  "height": 814,
+  "sourceWidth": 2434,
+  "sourceHeight": 1546,
+  "ssim": 0.998414,
+  "vmaf": 96.965265,
+  "frames": 568,
+  "sourceFrames": 568,
+  "duration": "10.915990",
+  "sourceDuration": "10.915990",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.998414,
+      "bytes": 1416167
+    }
+  ],
+  "sha256": "6e8c45e4cca21b289133f188270a6176f779419689ad7da23794dd1366c3d5e8"
+}

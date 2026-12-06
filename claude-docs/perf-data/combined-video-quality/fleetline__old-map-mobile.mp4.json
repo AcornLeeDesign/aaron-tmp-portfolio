@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/old-map-mobile.mp4",
+  "source": "public/videos/originals/fleetline/old-map.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 31702786,
+  "bytes": 2930246,
+  "width": 1280,
+  "height": 750,
+  "sourceWidth": 3428,
+  "sourceHeight": 2006,
+  "ssim": 0.999036,
+  "vmaf": 97.219405,
+  "frames": 989,
+  "sourceFrames": 989,
+  "duration": "24.458333",
+  "sourceDuration": "24.458333",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 1000,
+  "maxrate": 2000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 1000,
+      "maxrate": 2000,
+      "ssim": 0.999036,
+      "bytes": 2930246
+    }
+  ],
+  "sha256": "f86a9539d7aacfa00cd4b3086c2021278fd88d40e8093e42705f054a8585a5fd"
+}

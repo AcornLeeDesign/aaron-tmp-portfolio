@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/network-insights-new.mp4",
+  "source": "public/videos/originals/fleetline/network-insights-new.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 85335768,
+  "bytes": 10423738,
+  "width": 1920,
+  "height": 1132,
+  "sourceWidth": 3436,
+  "sourceHeight": 2026,
+  "ssim": 0.998899,
+  "vmaf": 97.304433,
+  "frames": 1837,
+  "sourceFrames": 1837,
+  "duration": "40.808333",
+  "sourceDuration": "40.808333",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.998899,
+      "bytes": 10423738
+    }
+  ],
+  "sha256": "a6c0b4f621c0d28956a817f81259ed78ce9447c4f322f6956c8cf5f6dd99a817"
+}

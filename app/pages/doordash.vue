@@ -311,8 +311,7 @@ onBeforeUnmount(() => {
 
       <section id="solution" class="story" data-case-section="solution">
         <div class="copy text-group"><h2 class="numbered-heading"><span class="numbered-heading__number">4</span><span>The end-to-end experience</span></h2><p>Merchants can enter through the status bar or a proactive toast, find guidance for their hardware, and see whether the issue is resolved. Support remains available when it persists.</p></div>
-        <DoorDashPrototype clip="before" caption="Fig. 12. Original printer troubleshooting experience." />
-        <DoorDashPrototype clip="printer-types" caption="Fig. 13. Troubleshooting across different printer types." />
+        <DoorDashPrototype clip="printer-types" caption="Fig. 12. Troubleshooting across different printer types." />
       </section>
 
       <section id="learning" class="copy story closing-section" data-case-section="learning">
@@ -338,17 +337,17 @@ onBeforeUnmount(() => {
           <h2 class="extra-heading">Extra</h2>
         </div>
         <div class="copy text-group"><h2>First build on Legacy POS</h2></div>
-        <DoorDashPrototype class="extra-legacy" clip="legacy-feature-flag" caption="Fig. 14. Troubleshooting behind a feature flag on Legacy POS, intended to track support volume, issues resolved, and time saved." />
+        <DoorDashPrototype class="extra-legacy" clip="legacy-feature-flag" caption="Fig. 13. Troubleshooting behind a feature flag on Legacy POS, intended to track support volume, issues resolved, and time saved." />
         <div class="copy text-group">
           <h2 id="printer-setup" class="project-anchor">Printer setup wizard</h2>
           <p>A first step toward self-serve, plug-and-play printer setup.</p>
         </div>
-        <DoorDashPrototype clip="printer-setup" caption="Fig. 15. Adding and setting up a printer from the POS." />
+        <DoorDashPrototype clip="printer-setup" caption="Fig. 14. Adding and setting up a printer from the POS." />
         <div class="copy text-group">
           <h2 id="prep-station-setup" class="project-anchor">Prep station setup</h2>
           <p>Merchants rarely have a laptop on hand. This exploration brings kitchen routing setup directly to the POS.</p>
         </div>
-        <DoorDashPrototype clip="prep-station" caption="Fig. 16. Configuring prep stations and kitchen routing on the POS." />
+        <DoorDashPrototype clip="prep-station" caption="Fig. 15. Configuring prep stations and kitchen routing on the POS." />
         <div class="copy text-group"><h2 id="art-direction" class="project-anchor">Art direction</h2></div>
         <DoorDashArtCarousel />
       </section>
@@ -387,6 +386,8 @@ onBeforeUnmount(() => {
   --doordash-quote-width: 480px;
   /* Four readable columns at the Figma overview table's intended scale. */
   --doordash-project-table-width: 1152px;
+  /* Below this the three columns get too cramped, so the table scrolls instead. */
+  --project-table-min-width: 800px;
   --doordash-quote-text: #1c1f24;
   /* Neutral gray that keeps AA contrast on the white quote cards. */
   --doordash-quote-attribution: #6b6b6b;
@@ -443,9 +444,11 @@ blockquote footer { color: var(--doordash-quote-attribution); text-align: right;
   .project-scope__scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .project-scope__scroll--active { scrollbar-color: var(--color-border) transparent; }
 }
-.project-scope__track { width: max-content; padding-left: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); padding-right: var(--space-50); }
+/* The table starts on the copy column and shrinks to fit the viewport (keeping the page edge on the
+   right), down to a readable minimum; only below that does the row scroll sideways. */
+.project-scope__track { --project-scope-inset: max(var(--layout-content-edge), calc((100vw - var(--content-copy-width)) / 2)); width: max-content; padding-left: var(--project-scope-inset); padding-right: var(--layout-content-edge); }
 .project-scope__scroll:focus-visible { outline: 1px solid var(--color-subdued); }
-.project-scope__table { width: var(--doordash-project-table-width); table-layout: fixed; border-collapse: collapse; text-align: left; }
+.project-scope__table { width: clamp(var(--project-table-min-width), 100vw - var(--project-scope-inset) - var(--layout-content-edge), var(--doordash-project-table-width)); table-layout: fixed; border-collapse: collapse; text-align: left; }
 .project-scope__table th, .project-scope__table td { vertical-align: top; padding: 0 var(--space-10) var(--space-l) 0; }
 .project-scope__table th:last-child, .project-scope__table td:last-child { padding-right: 0; }
 .project-scope__table th { font-weight: var(--font-weight-medium); }
@@ -485,7 +488,7 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .case-numbered-list { display: flex; flex-direction: column; gap: var(--space-m); counter-reset: finding; }
 .case-numbered-list li { display: grid; grid-template-columns: var(--space-m) 1fr; align-items: baseline; gap: var(--space-s); counter-increment: finding; }
 .case-numbered-list li::before { content: counter(finding); font-weight: var(--font-weight-medium); }
-.case-numbered-list li > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; gap: var(--space-10); }
+.case-numbered-list li > div { display: grid; grid-template-columns: var(--case-list-columns); align-items: baseline; gap: var(--space-10); }
 @media (max-width: 639px) {
   .case-numbered-list { gap: var(--space-xl); }
   .case-numbered-list li > div { grid-template-columns: 1fr; gap: var(--space-xs); }

@@ -1,0 +1,35 @@
+{
+  "file": "public/videos/fleetline/design-system-panel.mp4",
+  "source": "public/videos/originals/fleetline/design-system-panel.mp4",
+  "sourceRef": "local",
+  "sourceBytes": 2543529,
+  "bytes": 2579194,
+  "width": 866,
+  "height": 966,
+  "sourceWidth": 866,
+  "sourceHeight": 966,
+  "ssim": 0.999985,
+  "vmaf": 97.518378,
+  "frames": 908,
+  "sourceFrames": 908,
+  "duration": "20.683333",
+  "sourceDuration": "20.683333",
+  "maxTimestampDelta": 0.0,
+  "durationDelta": 0.0,
+  "sampleAspectRatio": "1:1",
+  "profile": "High",
+  "level": 42,
+  "pixFmt": "yuv420p",
+  "bitrate": 2000,
+  "maxrate": 3000,
+  "exception": "",
+  "attempts": [
+    {
+      "bitrate": 2000,
+      "maxrate": 3000,
+      "ssim": 0.999985,
+      "bytes": 2579194
+    }
+  ],
+  "sha256": "a192017193c57deea0075681ed6635764f659d1ccec6604b6e6e9fc1c256a2b2"
+}

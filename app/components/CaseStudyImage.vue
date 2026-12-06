@@ -27,6 +27,7 @@ onMounted(() => {
     :sizes="sizes ?? asset?.sizes"
     :width="asset?.width"
     :height="asset?.height"
+    :style="asset ? { '--image-ratio': `${asset.width} / ${asset.height}` } : undefined"
     :data-deferred-src="deferred ? asset?.src ?? src : undefined"
     @error="failedSource = src"
   />

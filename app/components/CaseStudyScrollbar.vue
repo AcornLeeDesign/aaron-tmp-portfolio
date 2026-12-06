@@ -30,7 +30,7 @@ function measure() {
   const pageHeight = document.documentElement.scrollHeight
   maxScroll = Math.max(0, pageHeight - window.innerHeight)
   hasOverflow.value = maxScroll > 1
-  const minimum = parseFloat(getComputedStyle(el).getPropertyValue('--scrollbar-thumb-min-height'))
+  const minimum = cssLengthToPx(getComputedStyle(el).getPropertyValue('--scrollbar-thumb-min-height'), 32)
   thumbHeight.value = Math.min(height, Math.max(minimum, height * window.innerHeight / pageHeight))
   travel = height - thumbHeight.value
   progress.value = maxScroll ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0

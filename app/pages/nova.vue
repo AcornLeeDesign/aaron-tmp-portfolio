@@ -639,6 +639,9 @@ onBeforeUnmount(() => {
 .case-content {
   display: flex;
   width: 100%;
+  /* Same 1800px media measure as DoorDash and Fleetline, so ultrawide screens don't stretch it. */
+  max-width: var(--case-prototype-media-max-width);
+  margin-inline: auto;
   flex-direction: column;
   align-items: center;
 }
@@ -815,6 +818,8 @@ onBeforeUnmount(() => {
 }
 
 .case-media-frame--diagram {
+  /* Wide diagrams letterbox instead of growing taller than the viewport. */
+  max-height: var(--nova-product-demo-viewport-height);
   padding: var(--space-m);
 }
 
@@ -1068,7 +1073,7 @@ onBeforeUnmount(() => {
 
 .case-numbered-list li > div {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--case-list-columns);
   align-items: baseline;
   gap: var(--space-10);
 }

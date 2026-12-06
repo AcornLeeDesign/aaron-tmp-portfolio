@@ -208,5 +208,70 @@
     "file": "wiggle.mp4",
     "ref": "862de9d",
     "path": "public/videos/wiggle.mp4"
+  },
+  {
+    "file": "fleetline/network-map-after.mp4",
+    "ref": "local",
+    "path": "~/Downloads/FULL.mov"
+  },
+  {
+    "file": "fleetline/old-map.mp4",
+    "ref": "local",
+    "path": "~/Downloads/OLD_MAP.mov"
+  },
+  {
+    "file": "fleetline/load-volume-map.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-11 at 6.44.18 PM.mov"
+  },
+  {
+    "file": "fleetline/load-volume-detail.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-11 at 9.09.22 PM.mov"
+  },
+  {
+    "file": "fleetline/detail-panel-final.mp4",
+    "ref": "local",
+    "path": "~/Downloads/detail_panel.mov"
+  },
+  {
+    "file": "fleetline/rpm-before.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-10 at 7.31.55 PM.mov"
+  },
+  {
+    "file": "fleetline/rpm-final.mp4",
+    "ref": "local",
+    "path": "~/Downloads/rpm_it4.mov"
+  },
+  {
+    "file": "fleetline/network-insights-new.mp4",
+    "ref": "local",
+    "path": "~/Downloads/network_insights_full.mov"
+  },
+  {
+    "file": "fleetline/design-system-dashboard-card.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-12 at 3.49.54 AM.mov"
+  },
+  {
+    "file": "fleetline/design-system-panel.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-12 at 3.46.18 AM.mov"
+  },
+  {
+    "file": "fleetline/design-system-dropdown.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-12 at 3.50.23 AM.mov"
+  },
+  {
+    "file": "fleetline/design-system-map-markers.mp4",
+    "ref": "local",
+    "path": "~/Downloads/Screen Recording 2026-11-12 at 3.49.29 AM.mov"
+  },
+  {
+    "file": "fleetline/customer-performance.mp4",
+    "ref": "local",
+    "path": "~/Downloads/customer_performance.mov"
   }
 ]
