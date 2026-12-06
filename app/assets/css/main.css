@@ -202,6 +202,11 @@ ol {
   --case-study-content-gap: var(--space-xl);
   /* Consecutive media rows need twice the standard gap for captions. */
   --case-study-media-stack-gap: var(--space-12);
+  /* Two-column numbered lists (title | description) line their description column up with the
+     right image of a side-by-side media pair (page center + half the pair's --space-xl gap).
+     The list's div sits after the number column (--space-m + --space-s gap), so its 50% is offset
+     by half of that; the title column then gives up the --space-10 column gap. */
+  --case-list-columns: calc(50% + (var(--space-xl) - var(--space-m) - var(--space-s)) / 2 - var(--space-10)) minmax(0, 1fr);
   --control-height: 2.5rem;
   --header-nav-collapsed-width: var(--space-18);
   --header-nav-collapsed-height: var(--space-xs);

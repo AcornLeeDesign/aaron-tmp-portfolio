@@ -499,6 +499,8 @@ onBeforeUnmount(() => {
   --case-copy-width: var(--content-copy-width);
   /* Keeps prototype videos immersive without letting them over-expand on ultrawide displays. */
   --case-prototype-media-max-width: 1800px;
+  /* Same viewport cap as Nova's and Fleetline's large product frames. */
+  --case-prototype-media-max-height: 90svh;
   --case-competitor-media-opacity: 0.6;
   --case-avatar-scale: 1.2;
   /* Matches the phone treatment from the original interactive Nuance prototype. */
@@ -621,6 +623,7 @@ onBeforeUnmount(() => {
 }
 
 .case-media-placeholder--video {
+  max-height: var(--case-prototype-media-max-height);
   isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black);
   background: var(--color-media-background);
@@ -929,7 +932,7 @@ onBeforeUnmount(() => {
 
 .case-numbered-list li > div {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--case-list-columns);
   align-items: baseline;
   gap: var(--space-10);
 }

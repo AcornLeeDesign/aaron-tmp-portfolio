@@ -484,7 +484,7 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .case-numbered-list { display: flex; flex-direction: column; gap: var(--space-m); counter-reset: finding; }
 .case-numbered-list li { display: grid; grid-template-columns: var(--space-m) 1fr; align-items: baseline; gap: var(--space-s); counter-increment: finding; }
 .case-numbered-list li::before { content: counter(finding); font-weight: var(--font-weight-medium); }
-.case-numbered-list li > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; gap: var(--space-10); }
+.case-numbered-list li > div { display: grid; grid-template-columns: var(--case-list-columns); align-items: baseline; gap: var(--space-10); }
 @media (max-width: 639px) {
   .case-numbered-list { gap: var(--space-xl); }
   .case-numbered-list li > div { grid-template-columns: 1fr; gap: var(--space-xs); }
