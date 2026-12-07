@@ -726,8 +726,9 @@ onBeforeUnmount(() => {
 }
 
 /* Subtle separation for dark media against dark card surfaces. */
-#project-3 .project-card__media-inset::after,
+#project-3::after,
 #project-4::after,
+#project-8::after,
 #project-7::after {
   position: absolute;
   z-index: 2;
@@ -760,6 +761,16 @@ onBeforeUnmount(() => {
   clip-path: inset(0 round var(--case-study-surface-radius));
   object-fit: contain;
   object-position: center;
+}
+
+/* Haven and Manta fill their covers; mobile retains the source-ratio treatment below. */
+@media (min-width: 640px) {
+  #project-2,
+  #project-3 { padding: 0; }
+  #project-2 .project-card__media-inset,
+  #project-3 .project-card__media-inset { width: 100%; height: 100%; }
+  #project-2 :deep(video),
+  #project-3 :deep(video) { object-fit: cover; object-position: center; }
 }
 
 /* Reuse the Nuance Figure 1 phone crop and frame treatment. */
@@ -833,10 +844,17 @@ onBeforeUnmount(() => {
   border-radius: inherit;
 }
 
-/* Push Rabbithole's captured right-edge line outside the clipped frame. */
-#project-8 :deep(video) {
-  width: calc(100% + 4px);
-  max-width: none;
+/* Hide Rabbithole's captured right-edge line without contain's side gaps.
+   The inset owns the corners; the oversized video must cover it edge to edge. */
+@media (min-width: 640px) {
+  #project-8 :deep(video) {
+    width: calc(100% + var(--space-1));
+    max-width: none;
+    object-fit: cover;
+    object-position: left center;
+    border-radius: 0;
+    clip-path: none;
+  }
 }
 
 /* Overscan Nova just enough to remove the captured black bottom edge. */
@@ -1055,9 +1073,10 @@ onBeforeUnmount(() => {
 
   .project-card__media::before,
   .project-card__background,
-  #project-3 .project-card__media-inset::after,
+  #project-3::after,
   #project-4::after,
   #project-7::after,
+  #project-8::after,
   .project-card__phone-frame {
     display: none;
   }
