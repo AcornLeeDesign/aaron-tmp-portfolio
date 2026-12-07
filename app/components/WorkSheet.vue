@@ -35,7 +35,7 @@ const sections: { title: string, entries: WorkEntry[] }[] = [
     { year: '2026', name: 'Fleetline', role: 'Product designer', project: 'Fleetline' },
     { year: '2026', name: 'Innovative Design @ USC', role: 'Co president', instagram: true },
     { year: '2025', name: 'Innovative Design @ USC', role: 'VP of Design', continuation: true },
-    { year: '2025', name: 'LavaLab @ USC', role: 'Designer' },
+    { year: '2025', name: 'Holowand @ Lavalab', role: 'Designer', project: 'Holowand', soon: true },
     { year: '2025', name: 'Guardian', role: 'Product designer [Haven]' },
     { year: '2024', name: 'Guardian', role: 'Product designer [Nova]', continuation: true, project: 'Nova' },
     { year: '2023', name: 'Raconteur Animation', role: '3D design intern' },
@@ -119,7 +119,7 @@ defineExpose({ open: () => {
                 <span class="work-sheet__label-mobile">{{ entry.instagram ? 'Insta' : 'Demo' }}</span>
                 <img :src="`/images/work/arrow-${entry.icon}.svg`" alt="" aria-hidden="true" />
               </a>
-              <span v-else-if="entry.soon" class="work-sheet__soon">Soon</span>
+              <span v-else-if="entry.soon" class="work-sheet__soon">Coming soon</span>
             </div>
           </li>
         </ul>

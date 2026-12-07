@@ -515,7 +515,7 @@ onBeforeUnmount(() => {
                 class="project-card__action project-card__action--disabled"
                 :class="{ 'project-card__action--soon': project.soon, 'project-card__action--unavailable': !project.soon }"
               >
-                <span v-if="project.soon">Soon</span>
+                <span v-if="project.soon">Coming soon</span>
                 <NoSymbolIcon v-else class="project-card__action-icon" aria-hidden="true" />
               </HeaderNavButton>
             </article>

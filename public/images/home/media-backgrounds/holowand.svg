@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <!-- Match Nova's bottom-edge gradient, using Holowand's #0092b8 accent. -->
+  <defs>
+    <linearGradient id="holowand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#41484c"/>
+      <stop offset=".58" stop-color="#41484c"/>
+      <stop offset=".75" stop-color="#32545e"/>
+      <stop offset=".89" stop-color="#00576e"/>
+      <stop offset="1" stop-color="#0092b8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#holowand)" d="M0 0h1600v900H0z"/>
+</svg>
