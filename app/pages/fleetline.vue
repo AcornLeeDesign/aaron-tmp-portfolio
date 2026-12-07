@@ -227,7 +227,7 @@ onBeforeUnmount(() => {
           <div class="stage">
             <img src="/images/case-studies/fleetline/load-diagram.png" width="1189" height="544" alt="A load from St. Louis, MO at 08:00 to Chicago, IL at 16:00 paying $2,500 at $2.11 per mile, followed by 485 deadhead miles to the next pickup in Kansas, IL paying $1,000 at $2.20 per mile">
           </div>
-          <figcaption>Fig. 2. A load, the empty deadhead miles to the next pickup, rate per mile (RPM), and revenue.</figcaption>
+          <figcaption>Fig. 2. Loaded travel, revenue per mile (RPM), and empty miles to the next pickup.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Planning is extremely complex and high-stress</h2>
@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/old-map.mp4" style="--image-ratio: 3428 / 2006" aria-label="Original network map with hundreds of overlapping lane lines across the United States" />
           </div>
-          <figcaption>Fig. 5. The original network map, the forward deployed engineer’s first build.</figcaption>
+          <figcaption>Fig. 5. The original network map with overlapping lane lines.</figcaption>
         </figure>
       </section>
 
@@ -313,13 +313,13 @@ onBeforeUnmount(() => {
             <div class="media-frame">
               <VideoPlayer case-study selectable playback-group="fleetline-load-volume" src="/videos/fleetline/load-volume-map.mp4" style="--image-ratio: 2434 / 1546" aria-label="Map markers sized by load volume with a market detail panel" />
             </div>
-            <figcaption>Fig. 7. Load volume as the map’s comparison metric.</figcaption>
+            <figcaption>Fig. 7. Market markers sized by load count.</figcaption>
           </figure>
           <figure>
             <div class="media-frame">
               <VideoPlayer case-study selectable playback-group="fleetline-load-volume" src="/videos/fleetline/load-volume-detail.mp4" style="--image-ratio: 1854 / 1286" aria-label="Close-up of a selected market with load volume in the detail panel" />
             </div>
-            <figcaption>Fig. 8. Opening a market for contextual data.</figcaption>
+            <figcaption>Fig. 8. Selecting a market to inspect its loads.</figcaption>
           </figure>
         </div>
       </section>
@@ -340,7 +340,7 @@ onBeforeUnmount(() => {
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/market-selected.png" alt="Selected market with connected lanes and a list of loads" loading="lazy" /></div>
             <div class="media-frame"><CaseStudyImage src="/images/case-studies/fleetline/lane-selected.png" alt="Selected lane between two markets with a list of loads" loading="lazy" /></div>
           </div>
-          <figcaption>Fig. 9. Selected market and lane views without direction, deadhead, or RPM.</figcaption>
+          <figcaption>Fig. 9. Market and lane views before inbound and outbound metrics were separated.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Why all these metrics?</h2>
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
             <li><p class="metric-actions__data"><span>Lane</span>400 loads out<br />150 loads back</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Find return freight, or price the repositioning in.</p></li>
             <li><p class="metric-actions__data"><span>Market</span>Outbound RPM $1.80<br />Inbound RPM $2.40</p><span class="metric-actions__arrow" aria-hidden="true">→</span><p>Renegotiate rate or freight mix with the customer.</p></li>
           </ul>
-          <figcaption>Fig. 10. Directional loads and RPM lead to different actions.</figcaption>
+          <figcaption>Fig. 10. Load imbalances and RPM differences point to different decisions.</figcaption>
         </figure>
         <div class="copy text-group"><h2>One panel for a market, another for a lane</h2></div>
         <figure>
@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/detail-panel-final.mp4" style="--image-ratio: 3456 / 1988" aria-label="Final network map with a market selected and its detail panel open" />
           </div>
-          <figcaption>Fig. 12. Iteration 6: the final detail panel.</figcaption>
+          <figcaption>Fig. 12. Exploring market and lane details from the map.</figcaption>
         </figure>
       </section>
 
@@ -389,7 +389,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/rpm-before.mp4" style="--image-ratio: 3002 / 1608" aria-label="Map with lanes drawn at varying thickness from a selected market" />
           </div>
-          <figcaption>Fig. 13. Lane thickness as the only RPM signal.</figcaption>
+          <figcaption>Fig. 13. An earlier RPM view using line thickness to compare lanes.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>Color by view, scale by load count</h2>
@@ -401,7 +401,7 @@ onBeforeUnmount(() => {
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-unique-loads.png" alt="Unique loads view with markers sized by load count" loading="lazy" /><p>Unique loads</p></div>
             <div><CaseStudyImage src="/images/case-studies/fleetline/rpm-view-rpm.png" alt="RPM view with markers labeled by rate per mile" loading="lazy" /><p>RPM</p></div>
           </div>
-          <figcaption>Fig. 14. Deadhead, unique loads, and RPM views share one visual scale.</figcaption>
+          <figcaption>Fig. 14. Load count controls marker size; color changes with the selected metric.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>After: RPM at a glance</h2>
@@ -410,7 +410,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/rpm-final.mp4" style="--image-ratio: 3436 / 2026" aria-label="Final RPM view of the network map with colored markers and a market detail panel" />
           </div>
-          <figcaption>Fig. 15. Iteration 4: the final RPM view.</figcaption>
+          <figcaption>Fig. 15. Markets colored by revenue per mile.</figcaption>
         </figure>
       </section>
 
@@ -423,7 +423,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/old-map.mp4" style="--image-ratio: 3428 / 2006" aria-label="Original network insights with spot freight, deadhead, and state activity tables below the map" />
           </div>
-          <figcaption>Fig. 16. Network insights, before.</figcaption>
+          <figcaption>Fig. 16. Before: network insights in tables below the map.</figcaption>
         </figure>
         <div class="copy text-group">
           <h2>A network overview with a starting point for action</h2>
@@ -433,7 +433,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/network-insights-new.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned network insights page with load-volume markers and a summary panel" />
           </div>
-          <figcaption>Fig. 17. Network insights, after.</figcaption>
+          <figcaption>Fig. 17. After: freight mix, state activity, and empty miles alongside the map.</figcaption>
         </figure>
       </section>
 
@@ -445,7 +445,7 @@ onBeforeUnmount(() => {
           <div class="media-frame">
             <VideoPlayer case-study src="/videos/fleetline/network-map-after.mp4" style="--image-ratio: 3436 / 2026" aria-label="Redesigned network map with load-volume markers and a market detail panel" />
           </div>
-          <figcaption>Fig. 18. After.</figcaption>
+          <figcaption>Fig. 18. Walkthrough of the redesigned network map.</figcaption>
         </figure>
       </section>
 
@@ -507,21 +507,21 @@ onBeforeUnmount(() => {
               <span class="ds-bento__label">List rows</span>
             </div>
           </div>
-          <figcaption>Fig. 20. Panels, dropdowns, map markers, list rows, and dashboard cards.</figcaption>
+          <figcaption>Fig. 20. Reusable dashboard cards, panels, dropdowns, map markers, and list rows.</figcaption>
         </figure>
         <div class="copy text-group"><h2 id="customer-performance" class="project-anchor">Customer performance</h2></div>
         <figure>
           <div class="media-frame">
-            <VideoPlayer case-study src="/videos/fleetline/customer-performance.mp4" style="--image-ratio: 3430 / 2020" aria-label="Customer performance page with a revenue chart and a table of loads" />
+            <VideoPlayer case-study src="/videos/fleetline/customer-performance.mp4" style="--image-ratio: 3430 / 2020" aria-label="Customer performance page with revenue metrics, a late-load chart, and a table of loads" />
           </div>
-          <figcaption>Fig. 21. Customer performance.</figcaption>
+          <figcaption>Fig. 21. Customer revenue, load volume, and late deliveries.</figcaption>
         </figure>
         <div class="copy text-group"><h2 id="driver-performance" class="project-anchor">Driver performance</h2></div>
         <figure>
           <div class="media-frame">
             <CaseStudyImage src="/images/case-studies/fleetline/driver-performance.png" alt="Driver performance table with utilization and revenue per driver" loading="lazy" />
           </div>
-          <figcaption>Fig. 22. Driver performance.</figcaption>
+          <figcaption>Fig. 22. Driver revenue, mileage, and churn risk.</figcaption>
         </figure>
       </section>
     </div>
