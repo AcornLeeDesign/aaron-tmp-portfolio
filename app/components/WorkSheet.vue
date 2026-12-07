@@ -37,7 +37,7 @@ const sections: { title: string, entries: WorkEntry[] }[] = [
     { year: '2025', name: 'Innovative Design @ USC', role: 'VP of Design', continuation: true },
     { year: '2025', name: 'LavaLab @ USC', role: 'Designer' },
     { year: '2025', name: 'Guardian', role: 'Product designer [Haven]' },
-    { year: '2024', name: 'Guardian', role: 'Product designer, 3D designer [Nova]', continuation: true, project: 'Nova' },
+    { year: '2024', name: 'Guardian', role: 'Product designer [Nova]', continuation: true, project: 'Nova' },
     { year: '2023', name: 'Raconteur Animation', role: '3D design intern' },
   ] },
   { title: 'Projects', entries: [
@@ -169,6 +169,7 @@ defineExpose({ open: () => {
   font-variant-numeric: tabular-nums;
 }
 .work-sheet__name--continued { visibility: hidden; }
+.work-sheet__role { color: var(--color-subdued); }
 .work-sheet__soon { color: var(--color-subdued); }
 
 .work-sheet__link {
@@ -253,7 +254,7 @@ defineExpose({ open: () => {
   .work-sheet__year,
   .work-sheet__soon { display: none; }
   .work-sheet__name { grid-column: 1; grid-row: 1; }
-  .work-sheet__role { grid-column: 1; grid-row: 2; color: var(--color-subdued); }
+  .work-sheet__role { grid-column: 1; grid-row: 2; }
   .work-sheet__link {
     grid-column: 2;
     grid-row: 1 / 3;
