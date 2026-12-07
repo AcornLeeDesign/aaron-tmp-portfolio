@@ -52,8 +52,6 @@ let motionPreference: MediaQueryList | undefined
 let mobileQuery: MediaQueryList | undefined
 let playbackRequest = 0
 let isPlaybackPending = false
-let audioIdleCallback: number | undefined
-let audioTimeout: number | undefined
 let decodedProfile = new Uint8Array()
 let smoothedAmplitudeProfile = new Float32Array()
 let smoothedFrequencyProfile = new Float32Array()
@@ -70,16 +68,6 @@ function currentProfileTime() {
   return ((profileIndex * YLANG_YLANG_SAMPLE_INTERVAL_MS + intervalProgress) % duration) / 1000
 }
 
-function removePlaybackFallback() {
-  window.removeEventListener('pointerup', startAudioOnInteraction)
-  window.removeEventListener('keydown', startAudioOnInteraction)
-}
-
-function addPlaybackFallback() {
-  window.addEventListener('pointerup', startAudioOnInteraction)
-  window.addEventListener('keydown', startAudioOnInteraction)
-}
-
 function stopAudio() {
   playbackRequest += 1
   isPlaybackPending = false
@@ -87,27 +75,8 @@ function stopAudio() {
   isAudioEnabled.value = false
 }
 
-function cancelDeferredAutoplay() {
-  window.removeEventListener('load', scheduleAutoplay)
-  if (audioIdleCallback !== undefined) window.cancelIdleCallback(audioIdleCallback)
-  if (audioTimeout !== undefined) window.clearTimeout(audioTimeout)
-  audioIdleCallback = undefined
-  audioTimeout = undefined
-}
-
-function scheduleAutoplay() {
-  // Keep the automatic audio fetch out of the initial page/media load.
-  if (typeof window.requestIdleCallback === 'function') {
-    audioIdleCallback = window.requestIdleCallback(() => void playAudio(), { timeout: 2000 })
-  } else {
-    audioTimeout = window.setTimeout(() => void playAudio(), 0)
-  }
-}
-
 // Match the sound control's breakpoint; mobile never mounts or loads audio.
 function syncAudioAvailability() {
-  cancelDeferredAutoplay()
-  removePlaybackFallback()
   isDesktopAudio.value = !mobileQuery?.matches
   if (mobileQuery?.matches) {
     stopAudio()
@@ -116,17 +85,13 @@ function syncAudioAvailability() {
     audioRef.value?.load()
     return
   }
-  addPlaybackFallback()
-  if (document.readyState === 'complete') scheduleAutoplay()
-  else window.addEventListener('load', scheduleAutoplay, { once: true })
 }
 
 async function playAudio() {
-  cancelDeferredAutoplay()
   const audio = audioRef.value
   if (!audio || mobileQuery?.matches) return
 
-  // An early interaction still starts playback immediately, as on main.
+  // Fetch the song only when the visitor explicitly enables sound.
   if (!audio.getAttribute('src')) audio.src = '/audio/ylang-ylang-quiet.m4a'
 
   const request = ++playbackRequest
@@ -140,7 +105,6 @@ async function playAudio() {
     await audio.play()
     if (request !== playbackRequest) return
     isAudioEnabled.value = true
-    removePlaybackFallback()
   } catch {
     if (request === playbackRequest) isAudioEnabled.value = false
   } finally {
@@ -148,17 +112,7 @@ async function playAudio() {
   }
 }
 
-function startAudioOnInteraction(event: Event) {
-  // Let the sound button's click handler handle its own gesture.
-  if (event.target instanceof Element && event.target.closest('.sound-gradient__credit')) return
-  if (event instanceof KeyboardEvent && (event.repeat || event.metaKey || event.ctrlKey || event.altKey)) return
-  removePlaybackFallback()
-  void playAudio()
-}
-
 function toggleAudio() {
-  cancelDeferredAutoplay()
-  removePlaybackFallback()
   if (isAudioEnabled.value || isPlaybackPending) {
     stopAudio()
     return
@@ -441,8 +395,6 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  cancelDeferredAutoplay()
-  removePlaybackFallback()
   mobileQuery?.removeEventListener('change', syncAudioAvailability)
   playbackRequest += 1
   audioRef.value?.pause()

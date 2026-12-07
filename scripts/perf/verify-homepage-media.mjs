@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 const base = process.env.AUDIT_URL ?? 'http://127.0.0.1:3000'
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH,
-  // Verify desktop autoplay without providing any gesture.
+  // Default-off must hold even when the browser permits autoplay.
   args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'],
 })
 const checks = []
@@ -24,23 +24,24 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
   page.on('pageerror', error => errors.push(error.message))
   const requests = []
-  let firstSongRequest
   page.on('request', request => {
     requests.push(request.url())
-    if (request.url().includes('ylang-ylang-quiet')) firstSongRequest ??= request
   })
   // Streaming audio can keep a request open throughout playback; do not wait for networkidle.
   await page.goto(base, { waitUntil: 'load' })
   const songRequests = () => requests.filter(url => url.includes('ylang-ylang-quiet'))
+  await page.waitForTimeout(2500)
+  await page.keyboard.press('b')
+  await page.mouse.click(20, 300)
+  await page.waitForTimeout(300)
+  assert.equal(await page.locator('audio').evaluate(audio => audio.paused && !audio.hasAttribute('src')), true)
+  assert.equal(songRequests().length, 0)
+  assert.equal(await page.locator('.sound-gradient__credit').getAttribute('aria-pressed'), 'false')
+  await page.locator('.sound-gradient__credit').click()
   await waitForAudioPlayback(page)
   assert.ok(songRequests().some(url => url.endsWith('/audio/ylang-ylang-quiet.m4a')))
-  const timing = await page.evaluate(audioStart => ({
-    load: performance.getEntriesByType('navigation')[0].loadEventEnd,
-    audio: audioStart - performance.timeOrigin,
-  }), firstSongRequest.timing().startTime)
-  assert.ok(timing.load > 0 && timing.audio >= timing.load, JSON.stringify(timing))
-  // Lazy videos may start after load; the song still autoplays after load.
-  checks.push('Desktop requests the M4A after window load and autoplays with advancing playback time')
+  assert.equal(await page.locator('.sound-gradient__credit').getAttribute('aria-pressed'), 'true')
+  checks.push('Desktop stays silent without fetching audio until the sound button is activated')
   assert.equal(requests.some(url => /fonts\.(googleapis|gstatic)\.com/.test(url)), false)
   assert.equal(requests.some(url => /\/(doordash|nuance)\.[^/]+\.css/.test(url)), false)
   assert.equal(requests.some(url => /fig-1-clouds\.jpg|iphone-16-pro\.png/.test(url)), false)
@@ -63,7 +64,8 @@ try {
 
   // Remove picture sources to exercise the JPEG/PNG fallback rendering.
   await page.setViewportSize({ width: 1440, height: 1000 })
-  await waitForAudioPlayback(page)
+  await page.waitForFunction(() => !!document.querySelector('audio'))
+  assert.equal(await page.locator('audio').evaluate(audio => audio.paused && !audio.hasAttribute('src')), true)
   await page.locator('#project-1 picture source').evaluateAll(sources => sources.forEach(source => source.remove()))
   await page.waitForFunction(() => [...document.querySelectorAll('#project-1 img')]
     .every(image => image.complete && image.naturalWidth > 0 && /\.(jpg|png)$/.test(image.currentSrc)))
@@ -97,38 +99,36 @@ try {
       assert.equal(await fresh.locator('audio').count(), 0)
       assert.equal(fetched.filter(isAudioRequest).length, 0)
     } else {
+      await fresh.waitForTimeout(2500)
+      assert.equal(fetched.filter(isAudioRequest).length, 0)
+      assert.equal(await fresh.locator('audio').evaluate(audio => audio.paused), true)
+      await fresh.locator('.sound-gradient__credit').click()
       await waitForAudioPlayback(fresh)
       assert.ok(fetched.some(url => /ylang-ylang-quiet/.test(url)))
     }
     await fresh.close()
   }
-  checks.push('390px/639px: zero audio requests or elements, including after gestures; mobile poster retained; 640px autoplays')
+  checks.push('390px/639px: zero audio requests or elements, including after gestures; mobile poster retained; 640px stays silent until opted in')
 
   const blockedBrowser = await chromium.launch({
     executablePath: process.env.CHROME_PATH,
     args: ['--no-sandbox', '--autoplay-policy=user-gesture-required'],
   })
   try {
-    for (const interaction of ['pointerup', 'keydown']) {
+    for (const activation of ['click', 'keyboard']) {
       const blocked = await blockedBrowser.newPage({ viewport: { width: 1440, height: 1000 } })
       blocked.on('pageerror', error => errors.push(error.message))
       await blocked.goto(base, { waitUntil: 'load' })
-      // Let the idle attempt finish before evaluating JS: DevTools evaluations can
-      // grant user activation and accidentally make the autoplay attempt succeed.
       await blocked.waitForTimeout(2500)
-      assert.equal(await blocked.locator('audio').getAttribute('src'), '/audio/ylang-ylang-quiet.m4a')
+      await blocked.mouse.click(20, 300)
+      await blocked.keyboard.press('a')
+      assert.equal(await blocked.locator('audio').getAttribute('src'), null)
       assert.equal(await blocked.locator('audio').evaluate(audio => audio.paused), true)
-      // Modified/repeated keys must not consume the fallback listener.
-      await blocked.evaluate(() => {
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', ctrlKey: true }))
-        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'a', repeat: true }))
-      })
-      if (interaction === 'pointerup') {
-        await blocked.mouse.move(20, 300)
-        await blocked.mouse.down()
-        await blocked.mouse.up()
-      } else {
-        await blocked.keyboard.press('a')
+      const control = blocked.locator('.sound-gradient__credit')
+      if (activation === 'click') await control.click()
+      else {
+        await control.focus()
+        await blocked.keyboard.press('Enter')
       }
       await waitForAudioPlayback(blocked)
       await blocked.close()
@@ -136,7 +136,7 @@ try {
   } finally {
     await blockedBrowser.close()
   }
-  checks.push('Blocked desktop autoplay recovers on the first pointerup or keydown, preserving main’s fallback')
+  checks.push('Sound button works with pointer and keyboard under browser gesture restrictions')
   assert.deepEqual(errors, [])
   console.log(checks.join('\n'))
 } finally {
