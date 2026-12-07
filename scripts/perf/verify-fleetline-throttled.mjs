@@ -25,7 +25,9 @@ try {
     await page.addInitScript(() => {
       window.playbackViolations = 0
       document.addEventListener('playing', () => {
-        if ([...document.querySelectorAll('video')].filter(v => !v.paused).length > 1) window.playbackViolations++
+        const playing = [...document.querySelectorAll('video')].filter(v => !v.paused)
+        const group = playing[0]?.dataset.playbackGroup
+        if (playing.length > 1 && (!group || playing.some(v => v.dataset.playbackGroup !== group))) window.playbackViolations++
       }, true)
     })
     await page.goto(`${base}/fleetline`, { waitUntil: 'load' })

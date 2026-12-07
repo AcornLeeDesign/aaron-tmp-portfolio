@@ -37,6 +37,29 @@ function fullyBuffered(video: HTMLVideoElement) {
     && video.buffered.end(0) >= video.duration - .1
 }
 
+function playbackCompanions(active: VideoRegistration, visible: VideoRegistration[]) {
+  const group = active.caseStudy && active.video.dataset.playbackGroup
+  const selected = [active]
+  if (!group) return selected
+
+  // Follow the rendered grid, including tiles spanning several rows. Stacked
+  // layouts have no horizontal neighbors, so they retain single-video playback.
+  const peers = visible.filter(item => item !== active && item.caseStudy
+    && item.video.dataset.playbackGroup === group && item.visibilityRatio >= .25)
+  for (let index = 0; index < selected.length; index++) {
+    const anchor = selected[index]!.video.getBoundingClientRect()
+    for (const peer of peers) {
+      if (selected.includes(peer)) continue
+      const rect = peer.video.getBoundingClientRect()
+      const beside = rect.left >= anchor.right || rect.right <= anchor.left
+      const overlap = Math.min(rect.bottom, anchor.bottom, window.innerHeight)
+        - Math.max(rect.top, anchor.top, 0)
+      if (beside && overlap > 0) selected.push(peer)
+    }
+  }
+  return selected
+}
+
 function selectVideo(item: VideoRegistration) {
   if (!item.video.isConnected || document.visibilityState !== 'visible') return
   // Keyboard focus may still be smoothly scrolling toward an offscreen tile.
@@ -104,7 +127,7 @@ function watchStalledPlayback(registration: VideoRegistration) {
 }
 
 function playFromFallback(registration: VideoRegistration) {
-  // Keep the play call in the user gesture, but revalidate the one-player selection.
+  // Keep the play call in the user gesture, but revalidate the visible selection.
   syncPlayback()
   if (!registration.wantsPlayback) return
   clearStalledFallback(registration)
@@ -203,11 +226,11 @@ function syncPlayback() {
   } else {
     requestedVideo = undefined
   }
-  const candidates = active ? [active] : []
+  const candidates = active ? playbackCompanions(active, visible) : []
 
-  // Only spend bandwidth on the next clip once the entire active loop is buffered.
-  // This works for short clips too and cannot steal bandwidth from active playback.
-  const upcoming = active && !active.video.paused && fullyBuffered(active.video)
+  // Only prefetch once every selected loop is buffered, so loading companions
+  // keep priority over clips the visitor has not reached yet.
+  const upcoming = candidates.length && candidates.every(item => !item.video.paused && fullyBuffered(item.video))
     ? [...videoRegistrations.values()]
         .filter(item => item.caseStudy && item !== active
           && item.video.getBoundingClientRect().top >= window.innerHeight
@@ -217,7 +240,7 @@ function syncPlayback() {
 
   const selectedIds = new Set(candidates.map(registration => registration.id))
 
-  // Pause deselected videos before starting replacements so the cap is never exceeded.
+  // Pause the previous selection before starting a different clip or group.
   for (const registration of videoRegistrations.values()) {
     if (!selectedIds.has(registration.id)) {
       pauseVideo(registration)
@@ -336,6 +359,7 @@ const props = withDefaults(defineProps<{
   src: string
   poster?: string
   caseStudy?: boolean
+  /** Visible horizontal neighbors in this group may play simultaneously. */
   playbackGroup?: string
   /** Allow keyboard/touch selection when several presentation clips share a grid. */
   selectable?: boolean

@@ -311,13 +311,13 @@ onBeforeUnmount(() => {
         <div class="paired">
           <figure>
             <div class="media-frame">
-              <VideoPlayer case-study selectable src="/videos/fleetline/load-volume-map.mp4" style="--image-ratio: 2434 / 1546" aria-label="Map markers sized by load volume with a market detail panel" />
+              <VideoPlayer case-study selectable playback-group="fleetline-load-volume" src="/videos/fleetline/load-volume-map.mp4" style="--image-ratio: 2434 / 1546" aria-label="Map markers sized by load volume with a market detail panel" />
             </div>
             <figcaption>Fig. 7. Load volume as the map’s comparison metric.</figcaption>
           </figure>
           <figure>
             <div class="media-frame">
-              <VideoPlayer case-study selectable src="/videos/fleetline/load-volume-detail.mp4" style="--image-ratio: 1854 / 1286" aria-label="Close-up of a selected market with load volume in the detail panel" />
+              <VideoPlayer case-study selectable playback-group="fleetline-load-volume" src="/videos/fleetline/load-volume-detail.mp4" style="--image-ratio: 1854 / 1286" aria-label="Close-up of a selected market with load volume in the detail panel" />
             </div>
             <figcaption>Fig. 8. Opening a market for contextual data.</figcaption>
           </figure>
@@ -487,19 +487,19 @@ onBeforeUnmount(() => {
         <figure>
           <div class="stage ds-bento">
             <div class="ds-bento__tile ds-bento__tile--dashboard">
-              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-dashboard-card.mp4" style="--image-ratio: 846 / 1842" aria-label="Network map dashboard card with load-type distribution, top states, and a spot-areas list" />
+              <VideoPlayer case-study selectable playback-group="fleetline-design-system" src="/videos/fleetline/design-system-dashboard-card.mp4" style="--image-ratio: 846 / 1842" aria-label="Network map dashboard card with load-type distribution, top states, and a spot-areas list" />
               <span class="ds-bento__label">Dashboard cards</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--panel">
-              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-panel.mp4" style="--image-ratio: 866 / 966" aria-label="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" />
+              <VideoPlayer case-study selectable playback-group="fleetline-design-system" src="/videos/fleetline/design-system-panel.mp4" style="--image-ratio: 866 / 966" aria-label="Spot areas panel with state search, filters, and rows for RPM, revenue, loads, and miles" />
               <span class="ds-bento__label">Panels</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--dropdown">
-              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-dropdown.mp4" style="--image-ratio: 548 / 708" aria-label="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" />
+              <VideoPlayer case-study selectable playback-group="fleetline-design-system" src="/videos/fleetline/design-system-dropdown.mp4" style="--image-ratio: 548 / 708" aria-label="Controls dropdown for days, default location, name display, visible information, filter, sort, and group" />
               <span class="ds-bento__label">Dropdowns</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--markers">
-              <VideoPlayer case-study selectable src="/videos/fleetline/design-system-map-markers.mp4" style="--image-ratio: 866 / 966" aria-label="Map markers sized and colored by load volume across the central United States" />
+              <VideoPlayer case-study selectable playback-group="fleetline-design-system" src="/videos/fleetline/design-system-map-markers.mp4" style="--image-ratio: 866 / 966" aria-label="Map markers sized and colored by load volume across the central United States" />
               <span class="ds-bento__label">Map markers</span>
             </div>
             <div class="ds-bento__tile ds-bento__tile--rows">

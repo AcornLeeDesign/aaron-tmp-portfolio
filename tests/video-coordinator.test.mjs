@@ -22,10 +22,10 @@ function setup() {
     const loads = []
     const events = new EventTarget()
     const media = {
-      top, readyState: ready, paused: true, isConnected: true, controls: false,
+      top, left: 0, width: 800, height: 400, dataset: {}, readyState: ready, paused: true, isConnected: true, controls: false,
       muted: false, defaultMuted: false, playsInline: false,
       duration: 30, currentTime: 0, buffered: { length: 1, start: () => 0, end: () => 1.8 },
-      getBoundingClientRect() { return { top: this.top, bottom: this.top + 400, left: 0, right: 800, width: 800, height: 400 } },
+      getBoundingClientRect() { return { top: this.top, bottom: this.top + this.height, left: this.left, right: this.left + this.width, width: this.width, height: this.height } },
       addEventListener: events.addEventListener.bind(events),
       removeEventListener: events.removeEventListener.bind(events),
       dispatchEvent: events.dispatchEvent.bind(events), querySelector: () => ({}),
@@ -348,5 +348,98 @@ test('keyboard selection reveals a tile before the visibility check', () => {
     tile.media.scrollIntoView = () => { tile.media.top = 200 }
     c.selectVideo(tile.registration)
     assert.equal(tile.registration.wantsPlayback, true)
+  } finally { c.cleanup() }
+})
+
+
+function grouped(c, top, left, group = 'comparison') {
+  const clip = c.video(top)
+  Object.assign(clip.media, { left, width: 400, dataset: { playbackGroup: group } })
+  return clip
+}
+
+test('visible horizontal companions play together; unrelated clips stay paused', async () => {
+  const c = setup()
+  try {
+    const left = grouped(c, 200, 0)
+    const right = grouped(c, 200, 500)
+    const unrelated = grouped(c, 200, 1000, 'other')
+    c.syncPlayback(); await Promise.resolve()
+    assert.equal(left.media.paused || right.media.paused, false)
+    assert.equal(unrelated.media.paused, true)
+    c.selectVideo(right.registration)
+    assert.equal(left.media.paused || right.media.paused, false)
+    c.context.document.visibilityState = 'hidden'
+    c.syncPlayback()
+    assert.equal(left.media.paused && right.media.paused, true)
+  } finally { c.cleanup() }
+})
+
+test('spanning grid tile connects visible companions across rows', () => {
+  const c = setup()
+  try {
+    const dashboard = grouped(c, 50, 0)
+    dashboard.media.height = 800
+    const panel = grouped(c, 50, 450)
+    const dropdown = grouped(c, 50, 900)
+    const markers = grouped(c, 470, 450)
+    c.syncPlayback()
+    assert.ok([dashboard, panel, dropdown, markers].every(v => !v.media.paused))
+    markers.media.top = 900
+    c.syncPlayback()
+    assert.equal(markers.media.paused, true)
+    assert.equal(markers.loads.at(-1).load, false)
+  } finally { c.cleanup() }
+})
+
+test('stacking a group on resize returns to one selected video', async () => {
+  const c = setup()
+  try {
+    const first = grouped(c, 100, 0)
+    const second = grouped(c, 100, 500)
+    c.syncPlayback(); await Promise.resolve()
+    second.media.left = 0; second.media.top = 520
+    c.syncPlayback()
+    assert.equal(first.media.paused, false)
+    assert.equal(second.media.paused, true)
+    first.media.top = -500; second.media.top = 100
+    c.syncPlayback()
+    assert.equal(first.media.paused, true)
+    assert.equal(second.media.paused, false)
+  } finally { c.cleanup() }
+})
+
+test('a loading companion does not block ready playback or allow premature prefetch', async () => {
+  const c = setup()
+  try {
+    const ready = grouped(c, 200, 0)
+    const loading = grouped(c, 200, 500)
+    loading.media.readyState = 2
+    ready.media.buffered.end = () => ready.media.duration
+    const next = c.video(1100)
+    c.syncPlayback(); await Promise.resolve(); c.syncPlayback()
+    assert.equal(ready.media.paused, false)
+    assert.equal(loading.media.paused, true)
+    assert.equal(loading.loads.at(-1).load, true)
+    assert.equal(next.loads.at(-1).load, false)
+    loading.media.readyState = 3
+    c.syncPlayback(); await Promise.resolve()
+    assert.equal(loading.media.paused, false)
+    loading.media.buffered.end = () => loading.media.duration
+    c.syncPlayback()
+    assert.equal(next.loads.at(-1).load, true)
+  } finally { c.cleanup() }
+})
+
+test('barely visible and horizontally offscreen group members do not load', () => {
+  const c = setup()
+  try {
+    const active = grouped(c, 100, 0)
+    const sliver = grouped(c, -350, 500)
+    const offscreen = grouped(c, 100, 1500)
+    c.syncPlayback()
+    assert.equal(active.media.paused, false)
+    assert.equal(sliver.loads.at(-1).load, false)
+    assert.equal(offscreen.loads.at(-1).load, false)
   } finally { c.cleanup() }
 })
