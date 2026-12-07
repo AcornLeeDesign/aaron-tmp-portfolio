@@ -21,7 +21,6 @@ const hasMoreProjects = ref(false)
 const isProjectScrolling = ref(false)
 let projectScrollTimer: ReturnType<typeof setTimeout> | undefined
 let projectResizeObserver: ResizeObserver | undefined
-let prototypeResizeObserver: ResizeObserver | undefined
 function updateProjectScroll() {
   const el = projectScrollRef.value
   hasMoreProjects.value = !!el && el.scrollLeft + el.clientWidth < el.scrollWidth - 1
@@ -82,13 +81,6 @@ function scheduleSectionUpdate() {
 }
 
 onMounted(() => {
-  const firstPrototypeStage = pageRef.value?.querySelector<HTMLElement>('.first-prototype .prototype__stage')
-  if (firstPrototypeStage) {
-    prototypeResizeObserver = new ResizeObserver(() => {
-      pageRef.value?.style.setProperty('--doordash-outcomes-height', `${firstPrototypeStage.getBoundingClientRect().height}px`)
-    })
-    prototypeResizeObserver.observe(firstPrototypeStage)
-  }
   if (projectScrollRef.value) {
     projectResizeObserver = new ResizeObserver(updateProjectScroll)
     projectResizeObserver.observe(projectScrollRef.value)
@@ -122,7 +114,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   projectResizeObserver?.disconnect()
-  prototypeResizeObserver?.disconnect()
   clearTimeout(projectScrollTimer)
   window.removeEventListener('scroll', scheduleSectionUpdate)
   document.removeEventListener('scroll', scheduleSectionUpdate, true)
@@ -419,7 +410,7 @@ h3 { font-size: var(--font-size-m); font-weight: var(--font-weight-heading); }
   margin-top: calc(var(--case-study-media-stack-gap) - var(--case-study-content-gap));
 }
 .overview { scroll-margin-top: var(--layout-header-clearance); }
-.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; min-height: var(--doordash-outcomes-height, auto); display: grid; grid-template-columns: minmax(0, var(--doordash-quote-width)); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--doordash-outcomes-background); color: var(--doordash-outcomes-text); border-radius: var(--case-study-surface-radius); }
+.outcomes__panel { width: min(var(--content-copy-width), 100%); margin-inline: auto; display: grid; grid-template-columns: minmax(0, var(--doordash-quote-width)); justify-content: center; align-content: center; align-items: center; gap: var(--space-10); padding: var(--space-12) var(--space-xl); background: var(--doordash-outcomes-background); color: var(--doordash-outcomes-text); border-radius: var(--case-study-surface-radius); }
 .outcomes__numbers { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; font-weight: var(--font-weight-regular); line-height: var(--line-height-heading); }
 .outcomes__metric { display: flex; flex-direction: column; align-items: center; }
 .outcomes__metric strong { font-weight: inherit; line-height: inherit; }
