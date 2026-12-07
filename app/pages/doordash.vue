@@ -460,11 +460,12 @@ figcaption { width: min(var(--content-copy-width), 100%); margin: var(--space-xs
 .logical-prototype__stage { display: flex; justify-content: center; padding: var(--doordash-logic-inset); background: var(--doordash-logic-background); border-radius: var(--case-study-surface-radius); }
 .logical-prototype__video { width: min(100%, calc(var(--doordash-logic-video-height) * 2910 / 1802)); height: auto; aspect-ratio: 2910 / 1802; object-fit: contain; border-radius: var(--case-study-surface-radius); }
 .printer-flows { width: 100%; }
-.printer-flows__stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-10); justify-content: center; padding: var(--space-8) var(--space-xl); background: var(--doordash-outcomes-background); border-radius: var(--case-study-surface-radius); }
-.printer-flows__stage > img { width: min(var(--doordash-diagram-width), 100%); height: auto; box-shadow: var(--doordash-quote-shadow); }
+.printer-flows__stage { display: flex; flex-direction: column; align-items: center; gap: var(--space-10); justify-content: center; padding: var(--space-8) var(--space-xl); background: var(--doordash-quote-bg); border-radius: var(--case-study-surface-radius); }
+.printer-flows__stage > img { width: min(var(--doordash-diagram-width), 100%); height: auto; box-shadow: none; }
 .printer-flows__checkpoint { width: min(var(--content-copy-width), 100%); margin: 0; font-size: var(--font-size-m); line-height: var(--line-height-heading); color: var(--doordash-number-text); text-align: center; }
-.printer-flows__transition { display: flex; flex-direction: column; align-items: center; gap: var(--space-m); }
-.printer-flows__connector { display: flex; align-items: center; justify-content: center; height: calc(var(--space-10) * 2); }
+/* Tighten only the diagram-to-arrow gaps; keep the heading spacing intact. */
+.printer-flows__transition { display: flex; flex-direction: column; align-items: center; gap: var(--space-m); margin-block: calc(var(--space-3) - var(--space-10)); }
+.printer-flows__connector { display: flex; align-items: center; justify-content: center; height: var(--space-10); }
 .printer-flows__connector img { width: auto; height: auto; max-width: none; border-radius: 0; }
 .status-system { width: 100%; }
 .status-system__stage { display: flex; justify-content: center; padding: var(--space-xl); background: var(--doordash-logic-background); border-radius: var(--case-study-surface-radius); }
